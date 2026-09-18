@@ -44,9 +44,9 @@ def render(data_path, output):
         return fig.add_axes([x / width, y / height, w / width, h / height])
 
     families = [
-        ("transformer", "Transformer", "(a)", left, TRANSFORMER_COLOR,
+        ("transformer", r"Transformer ($D=2$)", "(a)", left, TRANSFORMER_COLOR,
          [("linear", "No softmax", "black"), ("softmax", "Softmax", "white")]),
-        ("mamba2", "Mamba-2", "(b)", left + group_width + group_gap, MAMBA2_COLOR,
+        ("mamba2", r"Mamba-2 ($D=2$)", "(b)", left + group_width + group_gap, MAMBA2_COLOR,
          [("T0W0R1", "Ablated", "black"), ("T1W1R1", "Full", "white")]),
     ]
     for family, title, letter, x0, color, series in families:
