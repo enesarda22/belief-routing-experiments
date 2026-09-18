@@ -1,6 +1,6 @@
 {
   "metric": "Bayes-normalized cumulative excess-loss score",
-  "capability_statistic": "Transformer: final-validation-selected candidate, independent fresh score. Mamba-2: unchanged older validation-max protocol. Not a matched training-efficiency comparison.",
+  "capability_statistic": "Heatmaps: Transformer final-validation-selected candidate with independent fresh score; Mamba-2 unchanged validation-max reporting. Figure 6: independent scores for the five frozen validation-selected Mamba-2 frontier points. Not a matched training-efficiency comparison.",
   "mechanisms": {
     "transformer": {
       "x": [
@@ -917,7 +917,7 @@
       "transformer": 24,
       "mamba2": 168
     },
-    "selection": "Smallest tested width whose validation-selected candidate reaches 0.8; Transformer selection uses only final 12k, with independent fresh confirmation. Mamba retains its older checkpoint-max protocol.",
+    "selection": "Smallest tested width whose validation-selected candidate reaches 0.8; Transformer selection uses only final 12k. Mamba retains its older checkpoint-max selection. Independent tests confirm or fail to confirm the frozen points in both families; test scores never select models or widths.",
     "mamba2_geometry": "Below Hd=128, d_state=1 and d_inner=Hd; otherwise d_inner=128 and d_state=Hd/128.",
     "reference_guides": "Anchored at R=8; proportional to log2(R) and R, not fitted.",
     "R": [
@@ -963,12 +963,44 @@
       0.9593642438342735
     ],
     "mamba2_score": [
+      0.8491038178900193,
+      0.8118864085620787,
+      0.9296087712573049,
+      0.9300359829080221,
+      0.9709377128002556
+    ],
+    "mamba2_selection_score": [
       0.850445932761958,
       0.8163287654804768,
       0.928893550690826,
       0.9341181745871853,
       0.9711699339489542
     ],
+    "mamba2_reproduced_selection_score": [
+      0.850445932761958,
+      0.8163287654804768,
+      0.928893550690826,
+      0.9341181745871853,
+      0.9711699339489542
+    ],
+    "mamba2_test_ci95": [
+      [0.8464520096652874, 0.8516985021642454],
+      [0.8088715213938983, 0.8148343723110038],
+      [0.9283547009945414, 0.930833791613812],
+      [0.9286928102501906, 0.9313207502842241],
+      [0.9704234326873791, 0.9714516659566164]
+    ],
+    "mamba2_fresh_confirmed": [true, true, true, true, true],
+    "mamba2_reporting": {
+      "display": "independent test score of each reconstructed frozen validation-selected frontier candidate",
+      "audit_data": "mamba2_frontier_audit.json",
+      "episode_data": "mamba2_frontier_episodes.npz",
+      "fresh_episodes": 2048,
+      "ci_method": "pointwise 95% percentile bootstrap over whole episodes, 20000 resamples, conditional on the selected reconstructed model",
+      "reproduction": "all 306 recorded validation/training scalars across 34 checkpoints match exactly",
+      "selection": "original configurations, selected updates and all five width coordinates preserved; no retry or reselection",
+      "scope": "five Figure 6 Mamba-2 frontier points only; Figure 5 remains unchanged and validation-only"
+    },
     "transformer_selection_score": [
       0.936127437336619,
       0.8172093449732474,

@@ -1,0 +1,1464 @@
+{
+  "schema": "mamba2_frozen_frontier_audit.v1",
+  "status": "complete",
+  "scope": "Independent evaluation of the five validation-selected Figure 6 Mamba-2 models; no Figure 5 heatmap audit.",
+  "task": {
+    "arms": 10,
+    "sequence_length": 256,
+    "schedule": "cyclic",
+    "codebook_seed": 4242,
+    "tokens": "staggered query/write tokens"
+  },
+  "score": {
+    "name": "Bayes-normalized cumulative excess-loss score",
+    "formula": "1 - sum KL(Bayes || model) / sum KL(Bayes || 1/2)",
+    "scored_steps": "steps where routed feedback has arrived",
+    "success_threshold": 0.8,
+    "normalization": "pool numerator and denominator over episodes and scored time steps"
+  },
+  "model": {
+    "family": "Mamba-2",
+    "mechanism": "full stock selective",
+    "d_model": 64,
+    "head_dimension": 8,
+    "d_conv": 1,
+    "layers": 2,
+    "chunk_size": 32,
+    "ngroups": 1,
+    "selective_transition": true,
+    "sharp_write": true,
+    "sharp_read": true,
+    "gate_scope": "full"
+  },
+  "training": {
+    "original_steps": 12000,
+    "batch_size": 32,
+    "checkpoints": [
+      1000,
+      2000,
+      3000,
+      6000,
+      8000,
+      10000,
+      12000
+    ],
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "gradient_clip": 5.0,
+    "auxiliary_loss_until": 1000,
+    "auxiliary_weight": 1.0,
+    "validation_episodes": 256,
+    "convolution_initialization": "causal identity",
+    "nested_initialization_from_d_state": 128,
+    "A_log_seed_base": 132000000,
+    "layer2_initial_retention": 0.999,
+    "small_inner_initialization": "For Hd < 128, d_state=1 and d_inner=Hd, using unrescaled semantic channel prefixes of the matched Hd=128 initialization.",
+    "selection": "Original maximum finite validation score over eight seeds, three learning rates and seven checkpoints; width is the smallest tested Hd reaching S>=0.8. Replay preserves the already-selected seed, learning rate, width and update."
+  },
+  "protocol": {
+    "reproduction_tolerances_fixed_before_training": true,
+    "reproduction_tolerances": {
+      "validation": {
+        "predictive_F_scored": {
+          "atol": 0.0001,
+          "rtol": 0.0
+        },
+        "excess_kl_per_scored": {
+          "atol": 1e-05,
+          "rtol": 0.0
+        },
+        "bayes_gain_per_scored": {
+          "atol": 1e-12,
+          "rtol": 0.0
+        },
+        "realized_nll_scored": {
+          "atol": 1e-05,
+          "rtol": 0.0
+        },
+        "brier_scored": {
+          "atol": 1e-05,
+          "rtol": 0.0
+        },
+        "retrieval_accuracy": {
+          "atol": 0.0001,
+          "rtol": 0.0
+        },
+        "retrieval_normalized": {
+          "atol": 0.0001,
+          "rtol": 0.0
+        }
+      },
+      "training": {
+        "loss": {
+          "atol": 0.0001,
+          "rtol": 0.0001
+        },
+        "gradient_norm_before_clip": {
+          "atol": 0.0001,
+          "rtol": 0.001
+        }
+      }
+    },
+    "tolerance_rule": "abs(reproduced-original) <= atol + rtol*abs(original)",
+    "preserve_all_checkpoint_threshold_classifications": true,
+    "fresh_tests_require_all_five_replays_to_pass": true,
+    "failure_policy": "Stop and report a material reproduction mismatch; no retry or reselection.",
+    "fresh_evaluation": {
+      "episodes": 2048,
+      "R_values": [
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "seeds": [
+        2026091808,
+        2026091816,
+        2026091832,
+        2026091864,
+        2026091928
+      ],
+      "bootstrap_seeds": [
+        2026092808,
+        2026092816,
+        2026092832,
+        2026092864,
+        2026092928
+      ],
+      "bootstrap_replicates": 20000,
+      "bootstrap_unit": "whole episode; paired numerator and denominator",
+      "confidence_level": 0.95,
+      "success_threshold": 0.8,
+      "interval_method": "Percentile bootstrap, recomputing pooled KL ratio in each replicate; linear quantiles at 0.025 and 0.975.",
+      "interval_scope": "Pointwise test-episode uncertainty conditional on each fixed reconstructed model, not simultaneous intervals or training-seed/selection uncertainty.",
+      "original_score_agreement_atol": 1e-12,
+      "task": {
+        "arms": 10,
+        "T": 256,
+        "schedule": "cyclic",
+        "chunk_size": 16
+      }
+    },
+    "test_seeds_fixed_before_reproduction": true,
+    "test_seed_independence": "Disjoint from original training, validation and previously used test seeds.",
+    "scalar_diagnostics_compared": 306,
+    "scalar_diagnostics_matching_exactly": 306,
+    "reselection_performed": false,
+    "frontier_widths_changed": false
+  },
+  "environment": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "cudnn": 90100,
+    "gpu_model": "Tesla V100S-PCIE-32GB",
+    "threads": 1,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": false,
+    "deterministic_algorithms": false,
+    "matmul_tf32": false,
+    "cudnn_tf32": false
+  },
+  "episode_terms": {
+    "file": "mamba2_frontier_episodes.npz",
+    "sha256": "273e892b91578d24700f942d4d076cc59bb92089368a8a196b6cb8b8e2e5a0d5",
+    "R_order": [
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "shape": [
+      5,
+      2048
+    ],
+    "arrays": {
+      "excess_kl_sum": "Per-episode sum KL(Bayes || model) over arrived-feedback steps.",
+      "bayes_gain_sum": "Per-episode sum KL(Bayes || 1/2) over the same steps.",
+      "scored_token_count": "Number of arrived-feedback steps per episode."
+    }
+  },
+  "reproducibility_limit": "Original selected model tensors were not retained. These checkpoints reconstruct the frozen selections and match all 306 archived scalar diagnostics exactly, but no original tensor hash exists to certify tensor-identical recovery. Training weights are not bundled; episode arrays reproduce reported test scores and intervals without training.",
+  "selections": [
+    {
+      "episode_array_row": 0,
+      "selection": {
+        "R": 8,
+        "Hd": 64,
+        "d_state": 1,
+        "init_seed": 260906003,
+        "stream_base": 73200000,
+        "learning_rate": 0.001,
+        "checkpoint": 12000,
+        "seed_index": 2,
+        "rate_index": 1,
+        "d_inner": 64,
+        "n_heads": 8
+      },
+      "cell": {
+        "family": "mamba2",
+        "R": 8,
+        "Hd": 64,
+        "seed": 2,
+        "lr": 0.001,
+        "mechanism": "T1W1R1",
+        "d_conv": 1,
+        "initialization": 260906003,
+        "stream_base": 73200000
+      },
+      "validation_seed": 1030976,
+      "original_validation": {
+        "selected_score": 0.850445932761958,
+        "metrics": {
+          "predictive_F_scored": 0.850445932761958,
+          "excess_kl_per_scored": 0.021219076886852106,
+          "bayes_gain_per_scored": 0.14188231238859023,
+          "realized_nll_scored": 0.5722355662331788,
+          "brier_scored": 0.1942932173054757,
+          "retrieval_accuracy": 0.11584866431451613,
+          "retrieval_normalized": 0.01760962701612902
+        },
+        "history": {
+          "1000": {
+            "predictive_F_scored": 0.006698859278829961,
+            "excess_kl_per_scored": 0.14093186274374406,
+            "bayes_gain_per_scored": 0.14188231238859023,
+            "realized_nll_scored": 0.6922190930878536,
+            "brier_scored": 0.24953594894673795,
+            "retrieval_accuracy": 1.0,
+            "retrieval_normalized": 1.0
+          },
+          "2000": {
+            "predictive_F_scored": 0.07981723382791328,
+            "excess_kl_per_scored": 0.13055765868462507,
+            "bayes_gain_per_scored": 0.14188231238859023,
+            "realized_nll_scored": 0.6813408487116246,
+            "brier_scored": 0.24416500219766868,
+            "retrieval_accuracy": 0.15325730846774194,
+            "retrieval_normalized": 0.059174787186379925
+          },
+          "3000": {
+            "predictive_F_scored": 0.08171246576824132,
+            "excess_kl_per_scored": 0.13028875879441862,
+            "bayes_gain_per_scored": 0.14188231238859023,
+            "realized_nll_scored": 0.681124480786734,
+            "brier_scored": 0.24405440545023135,
+            "retrieval_accuracy": 0.11246219758064516,
+            "retrieval_normalized": 0.013846886200716835
+          },
+          "6000": {
+            "predictive_F_scored": 0.3108663850586769,
+            "excess_kl_per_scored": 0.09777587083258325,
+            "bayes_gain_per_scored": 0.14188231238859023,
+            "realized_nll_scored": 0.6486519433005383,
+            "brier_scored": 0.22893210195837904,
+            "retrieval_accuracy": 0.10491746471774194,
+            "retrieval_normalized": 0.005463849686379924
+          },
+          "8000": {
+            "predictive_F_scored": 0.6089391201232698,
+            "excess_kl_per_scored": 0.05548462192162719,
+            "bayes_gain_per_scored": 0.14188231238859023,
+            "realized_nll_scored": 0.605337911743755,
+            "brier_scored": 0.2089711724702052,
+            "retrieval_accuracy": 0.11852633568548387,
+            "retrieval_normalized": 0.02058481742831541
+          },
+          "10000": {
+            "predictive_F_scored": 0.756663265906875,
+            "excess_kl_per_scored": 0.03452517852222006,
+            "bayes_gain_per_scored": 0.14188231238859023,
+            "realized_nll_scored": 0.5852752987179752,
+            "brier_scored": 0.20021991221096475,
+            "retrieval_accuracy": 0.11529737903225806,
+            "retrieval_normalized": 0.016997087813620065
+          },
+          "12000": {
+            "predictive_F_scored": 0.850445932761958,
+            "excess_kl_per_scored": 0.021219076886852106,
+            "bayes_gain_per_scored": 0.14188231238859023,
+            "realized_nll_scored": 0.5722355662331788,
+            "brier_scored": 0.1942932173054757,
+            "retrieval_accuracy": 0.11584866431451613,
+            "retrieval_normalized": 0.01760962701612902
+          }
+        },
+        "training_history": {
+          "1000": {
+            "loss": 0.6920903921127319,
+            "gradient_norm_before_clip": 0.07951968163251877
+          },
+          "2000": {
+            "loss": 0.6843566298484802,
+            "gradient_norm_before_clip": 0.08599374443292618
+          },
+          "3000": {
+            "loss": 0.6800473928451538,
+            "gradient_norm_before_clip": 0.08972839266061783
+          },
+          "6000": {
+            "loss": 0.6448157429695129,
+            "gradient_norm_before_clip": 0.10942615568637848
+          },
+          "8000": {
+            "loss": 0.6007192134857178,
+            "gradient_norm_before_clip": 0.19316425919532776
+          },
+          "10000": {
+            "loss": 0.5997638702392578,
+            "gradient_norm_before_clip": 0.10285241156816483
+          },
+          "12000": {
+            "loss": 0.577708899974823,
+            "gradient_norm_before_clip": 0.10780228674411774
+          }
+        }
+      },
+      "reproduced_validation": {
+        "selected_score": 0.850445932761958,
+        "metrics": {
+          "predictive_F_scored": 0.850445932761958,
+          "excess_kl_per_scored": 0.021219076886852106,
+          "bayes_gain_per_scored": 0.14188231238859023,
+          "realized_nll_scored": 0.5722355662331788,
+          "brier_scored": 0.1942932173054757,
+          "retrieval_accuracy": 0.11584866431451613,
+          "retrieval_normalized": 0.01760962701612902
+        },
+        "history": {
+          "1000": {
+            "predictive_F_scored": 0.006698859278829961,
+            "excess_kl_per_scored": 0.14093186274374406,
+            "bayes_gain_per_scored": 0.14188231238859023,
+            "realized_nll_scored": 0.6922190930878536,
+            "brier_scored": 0.24953594894673795,
+            "retrieval_accuracy": 1.0,
+            "retrieval_normalized": 1.0
+          },
+          "2000": {
+            "predictive_F_scored": 0.07981723382791328,
+            "excess_kl_per_scored": 0.13055765868462507,
+            "bayes_gain_per_scored": 0.14188231238859023,
+            "realized_nll_scored": 0.6813408487116246,
+            "brier_scored": 0.24416500219766868,
+            "retrieval_accuracy": 0.15325730846774194,
+            "retrieval_normalized": 0.059174787186379925
+          },
+          "3000": {
+            "predictive_F_scored": 0.08171246576824132,
+            "excess_kl_per_scored": 0.13028875879441862,
+            "bayes_gain_per_scored": 0.14188231238859023,
+            "realized_nll_scored": 0.681124480786734,
+            "brier_scored": 0.24405440545023135,
+            "retrieval_accuracy": 0.11246219758064516,
+            "retrieval_normalized": 0.013846886200716835
+          },
+          "6000": {
+            "predictive_F_scored": 0.3108663850586769,
+            "excess_kl_per_scored": 0.09777587083258325,
+            "bayes_gain_per_scored": 0.14188231238859023,
+            "realized_nll_scored": 0.6486519433005383,
+            "brier_scored": 0.22893210195837904,
+            "retrieval_accuracy": 0.10491746471774194,
+            "retrieval_normalized": 0.005463849686379924
+          },
+          "8000": {
+            "predictive_F_scored": 0.6089391201232698,
+            "excess_kl_per_scored": 0.05548462192162719,
+            "bayes_gain_per_scored": 0.14188231238859023,
+            "realized_nll_scored": 0.605337911743755,
+            "brier_scored": 0.2089711724702052,
+            "retrieval_accuracy": 0.11852633568548387,
+            "retrieval_normalized": 0.02058481742831541
+          },
+          "10000": {
+            "predictive_F_scored": 0.756663265906875,
+            "excess_kl_per_scored": 0.03452517852222006,
+            "bayes_gain_per_scored": 0.14188231238859023,
+            "realized_nll_scored": 0.5852752987179752,
+            "brier_scored": 0.20021991221096475,
+            "retrieval_accuracy": 0.11529737903225806,
+            "retrieval_normalized": 0.016997087813620065
+          },
+          "12000": {
+            "predictive_F_scored": 0.850445932761958,
+            "excess_kl_per_scored": 0.021219076886852106,
+            "bayes_gain_per_scored": 0.14188231238859023,
+            "realized_nll_scored": 0.5722355662331788,
+            "brier_scored": 0.1942932173054757,
+            "retrieval_accuracy": 0.11584866431451613,
+            "retrieval_normalized": 0.01760962701612902
+          }
+        },
+        "training_history": {
+          "1000": {
+            "loss": 0.6920903921127319,
+            "gradient_norm_before_clip": 0.07951968163251877
+          },
+          "2000": {
+            "loss": 0.6843566298484802,
+            "gradient_norm_before_clip": 0.08599374443292618
+          },
+          "3000": {
+            "loss": 0.6800473928451538,
+            "gradient_norm_before_clip": 0.08972839266061783
+          },
+          "6000": {
+            "loss": 0.6448157429695129,
+            "gradient_norm_before_clip": 0.10942615568637848
+          },
+          "8000": {
+            "loss": 0.6007192134857178,
+            "gradient_norm_before_clip": 0.19316425919532776
+          },
+          "10000": {
+            "loss": 0.5997638702392578,
+            "gradient_norm_before_clip": 0.10285241156816483
+          },
+          "12000": {
+            "loss": 0.577708899974823,
+            "gradient_norm_before_clip": 0.10780228674411774
+          }
+        },
+        "all_scalar_diagnostics_match_exactly": true
+      },
+      "independent_test": {
+        "score": 0.8491038178900193,
+        "confidence_interval_95": [
+          0.8464520096652874,
+          0.8516985021642454
+        ],
+        "episodes": 2048,
+        "seed": 2026091808,
+        "bootstrap_seed": 2026092808,
+        "original_classification_S_ge_0_8": true,
+        "test_classification_S_ge_0_8": true,
+        "classification_preserved": true,
+        "confidence_interval_crosses_0_8": false
+      }
+    },
+    {
+      "episode_array_row": 1,
+      "selection": {
+        "R": 16,
+        "Hd": 128,
+        "d_state": 1,
+        "init_seed": 260906004,
+        "stream_base": 74300000,
+        "learning_rate": 0.001,
+        "checkpoint": 12000,
+        "seed_index": 3,
+        "rate_index": 1,
+        "d_inner": 128,
+        "n_heads": 16
+      },
+      "cell": {
+        "family": "mamba2",
+        "R": 16,
+        "Hd": 128,
+        "seed": 3,
+        "lr": 0.001,
+        "mechanism": "T1W1R1",
+        "d_conv": 1,
+        "initialization": 260906004,
+        "stream_base": 74300000
+      },
+      "validation_seed": 1030984,
+      "original_validation": {
+        "selected_score": 0.8163287654804768,
+        "metrics": {
+          "predictive_F_scored": 0.8163287654804768,
+          "excess_kl_per_scored": 0.026394068256383296,
+          "bayes_gain_per_scored": 0.14370278680507137,
+          "realized_nll_scored": 0.5763193544901862,
+          "brier_scored": 0.19622971133589304,
+          "retrieval_accuracy": 0.18313802083333333,
+          "retrieval_normalized": 0.09237557870370369
+        },
+        "history": {
+          "1000": {
+            "predictive_F_scored": 0.05877828751365233,
+            "excess_kl_per_scored": 0.1352561830857298,
+            "bayes_gain_per_scored": 0.14370278680507137,
+            "realized_nll_scored": 0.6855779055062781,
+            "brier_scored": 0.24626289819916414,
+            "retrieval_accuracy": 0.527978515625,
+            "retrieval_normalized": 0.4755316840277778
+          },
+          "2000": {
+            "predictive_F_scored": 0.15072732132886646,
+            "excess_kl_per_scored": 0.12204285068244979,
+            "bayes_gain_per_scored": 0.14370278680507137,
+            "realized_nll_scored": 0.6728549878682872,
+            "brier_scored": 0.24015814491698217,
+            "retrieval_accuracy": 0.315283203125,
+            "retrieval_normalized": 0.2392035590277778
+          },
+          "3000": {
+            "predictive_F_scored": 0.6113284061076931,
+            "excess_kl_per_scored": 0.05585319119429344,
+            "bayes_gain_per_scored": 0.14370278680507137,
+            "realized_nll_scored": 0.6050497164446829,
+            "brier_scored": 0.20868112832697056,
+            "retrieval_accuracy": 0.24404296875,
+            "retrieval_normalized": 0.16004774305555555
+          },
+          "6000": {
+            "predictive_F_scored": 0.7609752888542838,
+            "excess_kl_per_scored": 0.03434851710691662,
+            "bayes_gain_per_scored": 0.14370278680507137,
+            "realized_nll_scored": 0.5827024626342446,
+            "brier_scored": 0.19885388950142044,
+            "retrieval_accuracy": 0.22174479166666666,
+            "retrieval_normalized": 0.13527199074074073
+          },
+          "8000": {
+            "predictive_F_scored": 0.7791715914442339,
+            "excess_kl_per_scored": 0.03173365771519246,
+            "bayes_gain_per_scored": 0.14370278680507137,
+            "realized_nll_scored": 0.5811563689646031,
+            "brier_scored": 0.19820674719099157,
+            "retrieval_accuracy": 0.197998046875,
+            "retrieval_normalized": 0.10888671874999999
+          },
+          "10000": {
+            "predictive_F_scored": 0.8130748226214606,
+            "excess_kl_per_scored": 0.0268616689133284,
+            "bayes_gain_per_scored": 0.14370278680507137,
+            "realized_nll_scored": 0.5763408824500026,
+            "brier_scored": 0.1962534157169247,
+            "retrieval_accuracy": 0.19007161458333333,
+            "retrieval_normalized": 0.10007957175925924
+          },
+          "12000": {
+            "predictive_F_scored": 0.8163287654804768,
+            "excess_kl_per_scored": 0.026394068256383296,
+            "bayes_gain_per_scored": 0.14370278680507137,
+            "realized_nll_scored": 0.5763193544901862,
+            "brier_scored": 0.19622971133589304,
+            "retrieval_accuracy": 0.18313802083333333,
+            "retrieval_normalized": 0.09237557870370369
+          }
+        },
+        "training_history": {
+          "1000": {
+            "loss": 1.9570815563201904,
+            "gradient_norm_before_clip": 0.8926069140434265
+          },
+          "2000": {
+            "loss": 0.6635981798171997,
+            "gradient_norm_before_clip": 0.11646417528390884
+          },
+          "3000": {
+            "loss": 0.6024501919746399,
+            "gradient_norm_before_clip": 0.21902044117450714
+          },
+          "6000": {
+            "loss": 0.5795264840126038,
+            "gradient_norm_before_clip": 0.2239377647638321
+          },
+          "8000": {
+            "loss": 0.5801072716712952,
+            "gradient_norm_before_clip": 0.1849004179239273
+          },
+          "10000": {
+            "loss": 0.5640575885772705,
+            "gradient_norm_before_clip": 0.19336362183094025
+          },
+          "12000": {
+            "loss": 0.5833956003189087,
+            "gradient_norm_before_clip": 0.10798069834709167
+          }
+        }
+      },
+      "reproduced_validation": {
+        "selected_score": 0.8163287654804768,
+        "metrics": {
+          "predictive_F_scored": 0.8163287654804768,
+          "excess_kl_per_scored": 0.026394068256383296,
+          "bayes_gain_per_scored": 0.14370278680507137,
+          "realized_nll_scored": 0.5763193544901862,
+          "brier_scored": 0.19622971133589304,
+          "retrieval_accuracy": 0.18313802083333333,
+          "retrieval_normalized": 0.09237557870370369
+        },
+        "history": {
+          "1000": {
+            "predictive_F_scored": 0.05877828751365233,
+            "excess_kl_per_scored": 0.1352561830857298,
+            "bayes_gain_per_scored": 0.14370278680507137,
+            "realized_nll_scored": 0.6855779055062781,
+            "brier_scored": 0.24626289819916414,
+            "retrieval_accuracy": 0.527978515625,
+            "retrieval_normalized": 0.4755316840277778
+          },
+          "2000": {
+            "predictive_F_scored": 0.15072732132886646,
+            "excess_kl_per_scored": 0.12204285068244979,
+            "bayes_gain_per_scored": 0.14370278680507137,
+            "realized_nll_scored": 0.6728549878682872,
+            "brier_scored": 0.24015814491698217,
+            "retrieval_accuracy": 0.315283203125,
+            "retrieval_normalized": 0.2392035590277778
+          },
+          "3000": {
+            "predictive_F_scored": 0.6113284061076931,
+            "excess_kl_per_scored": 0.05585319119429344,
+            "bayes_gain_per_scored": 0.14370278680507137,
+            "realized_nll_scored": 0.6050497164446829,
+            "brier_scored": 0.20868112832697056,
+            "retrieval_accuracy": 0.24404296875,
+            "retrieval_normalized": 0.16004774305555555
+          },
+          "6000": {
+            "predictive_F_scored": 0.7609752888542838,
+            "excess_kl_per_scored": 0.03434851710691662,
+            "bayes_gain_per_scored": 0.14370278680507137,
+            "realized_nll_scored": 0.5827024626342446,
+            "brier_scored": 0.19885388950142044,
+            "retrieval_accuracy": 0.22174479166666666,
+            "retrieval_normalized": 0.13527199074074073
+          },
+          "8000": {
+            "predictive_F_scored": 0.7791715914442339,
+            "excess_kl_per_scored": 0.03173365771519246,
+            "bayes_gain_per_scored": 0.14370278680507137,
+            "realized_nll_scored": 0.5811563689646031,
+            "brier_scored": 0.19820674719099157,
+            "retrieval_accuracy": 0.197998046875,
+            "retrieval_normalized": 0.10888671874999999
+          },
+          "10000": {
+            "predictive_F_scored": 0.8130748226214606,
+            "excess_kl_per_scored": 0.0268616689133284,
+            "bayes_gain_per_scored": 0.14370278680507137,
+            "realized_nll_scored": 0.5763408824500026,
+            "brier_scored": 0.1962534157169247,
+            "retrieval_accuracy": 0.19007161458333333,
+            "retrieval_normalized": 0.10007957175925924
+          },
+          "12000": {
+            "predictive_F_scored": 0.8163287654804768,
+            "excess_kl_per_scored": 0.026394068256383296,
+            "bayes_gain_per_scored": 0.14370278680507137,
+            "realized_nll_scored": 0.5763193544901862,
+            "brier_scored": 0.19622971133589304,
+            "retrieval_accuracy": 0.18313802083333333,
+            "retrieval_normalized": 0.09237557870370369
+          }
+        },
+        "training_history": {
+          "1000": {
+            "loss": 1.9570815563201904,
+            "gradient_norm_before_clip": 0.8926069140434265
+          },
+          "2000": {
+            "loss": 0.6635981798171997,
+            "gradient_norm_before_clip": 0.11646417528390884
+          },
+          "3000": {
+            "loss": 0.6024501919746399,
+            "gradient_norm_before_clip": 0.21902044117450714
+          },
+          "6000": {
+            "loss": 0.5795264840126038,
+            "gradient_norm_before_clip": 0.2239377647638321
+          },
+          "8000": {
+            "loss": 0.5801072716712952,
+            "gradient_norm_before_clip": 0.1849004179239273
+          },
+          "10000": {
+            "loss": 0.5640575885772705,
+            "gradient_norm_before_clip": 0.19336362183094025
+          },
+          "12000": {
+            "loss": 0.5833956003189087,
+            "gradient_norm_before_clip": 0.10798069834709167
+          }
+        },
+        "all_scalar_diagnostics_match_exactly": true
+      },
+      "independent_test": {
+        "score": 0.8118864085620787,
+        "confidence_interval_95": [
+          0.8088715213938983,
+          0.8148343723110038
+        ],
+        "episodes": 2048,
+        "seed": 2026091816,
+        "bootstrap_seed": 2026092816,
+        "original_classification_S_ge_0_8": true,
+        "test_classification_S_ge_0_8": true,
+        "classification_preserved": true,
+        "confidence_interval_crosses_0_8": false
+      }
+    },
+    {
+      "episode_array_row": 2,
+      "selection": {
+        "R": 32,
+        "Hd": 512,
+        "d_state": 4,
+        "init_seed": 260906004,
+        "stream_base": 75300000,
+        "learning_rate": 0.003,
+        "checkpoint": 12000,
+        "seed_index": 3,
+        "rate_index": 2,
+        "d_inner": 128,
+        "n_heads": 16
+      },
+      "cell": {
+        "family": "mamba2",
+        "R": 32,
+        "Hd": 512,
+        "seed": 3,
+        "lr": 0.003,
+        "mechanism": "T1W1R1",
+        "d_conv": 1,
+        "initialization": 260906004,
+        "stream_base": 75300000
+      },
+      "validation_seed": 1031000,
+      "original_validation": {
+        "selected_score": 0.928893550690826,
+        "metrics": {
+          "predictive_F_scored": 0.928893550690826,
+          "excess_kl_per_scored": 0.009683626020085748,
+          "bayes_gain_per_scored": 0.1361849187263016,
+          "realized_nll_scored": 0.5693759105560527,
+          "brier_scored": 0.19344370621512078,
+          "retrieval_accuracy": 0.4925013950892857,
+          "retrieval_normalized": 0.43611266121031744
+        },
+        "history": {
+          "1000": {
+            "predictive_F_scored": 0.034128884131848114,
+            "excess_kl_per_scored": 0.1315370794145865,
+            "bayes_gain_per_scored": 0.1361849187263016,
+            "realized_nll_scored": 0.6890123936572985,
+            "brier_scored": 0.2479427883662126,
+            "retrieval_accuracy": 0.8615199497767857,
+            "retrieval_normalized": 0.8461332775297619
+          },
+          "2000": {
+            "predictive_F_scored": 0.5564932473503592,
+            "excess_kl_per_scored": 0.06039893106415727,
+            "bayes_gain_per_scored": 0.1361849187263016,
+            "realized_nll_scored": 0.6203246105508448,
+            "brier_scored": 0.21566917162985652,
+            "retrieval_accuracy": 0.5643659319196429,
+            "retrieval_normalized": 0.515962146577381
+          },
+          "3000": {
+            "predictive_F_scored": 0.8607826625934192,
+            "excess_kl_per_scored": 0.018959301780007314,
+            "bayes_gain_per_scored": 0.1361849187263016,
+            "realized_nll_scored": 0.5783836832886948,
+            "brier_scored": 0.1970662148165801,
+            "retrieval_accuracy": 0.47548130580357145,
+            "retrieval_normalized": 0.4172014508928571
+          },
+          "6000": {
+            "predictive_F_scored": 0.8989536146587417,
+            "excess_kl_per_scored": 0.013760993775285817,
+            "bayes_gain_per_scored": 0.1361849187263016,
+            "realized_nll_scored": 0.5730356895811728,
+            "brier_scored": 0.1948013795612911,
+            "retrieval_accuracy": 0.47084263392857145,
+            "retrieval_normalized": 0.412047371031746
+          },
+          "8000": {
+            "predictive_F_scored": 0.8860987352240899,
+            "excess_kl_per_scored": 0.015511634486330281,
+            "bayes_gain_per_scored": 0.1361849187263016,
+            "realized_nll_scored": 0.5758095111264483,
+            "brier_scored": 0.19602795473820472,
+            "retrieval_accuracy": 0.49558803013392855,
+            "retrieval_normalized": 0.439542255704365
+          },
+          "10000": {
+            "predictive_F_scored": 0.9069302342969917,
+            "excess_kl_per_scored": 0.012674698478140121,
+            "bayes_gain_per_scored": 0.1361849187263016,
+            "realized_nll_scored": 0.5727731421632125,
+            "brier_scored": 0.1948323213807664,
+            "retrieval_accuracy": 0.518310546875,
+            "retrieval_normalized": 0.4647894965277778
+          },
+          "12000": {
+            "predictive_F_scored": 0.928893550690826,
+            "excess_kl_per_scored": 0.009683626020085748,
+            "bayes_gain_per_scored": 0.1361849187263016,
+            "realized_nll_scored": 0.5693759105560527,
+            "brier_scored": 0.19344370621512078,
+            "retrieval_accuracy": 0.4925013950892857,
+            "retrieval_normalized": 0.43611266121031744
+          }
+        },
+        "training_history": {
+          "1000": {
+            "loss": 1.0699313879013062,
+            "gradient_norm_before_clip": 1.364648461341858
+          },
+          "2000": {
+            "loss": 0.6077436208724976,
+            "gradient_norm_before_clip": 0.20780405402183533
+          },
+          "3000": {
+            "loss": 0.5902307033538818,
+            "gradient_norm_before_clip": 0.1640901267528534
+          },
+          "6000": {
+            "loss": 0.5609564185142517,
+            "gradient_norm_before_clip": 0.11187971383333206
+          },
+          "8000": {
+            "loss": 0.5838001370429993,
+            "gradient_norm_before_clip": 0.0937175378203392
+          },
+          "10000": {
+            "loss": 0.5821316838264465,
+            "gradient_norm_before_clip": 0.09522590041160583
+          },
+          "12000": {
+            "loss": 0.5451023578643799,
+            "gradient_norm_before_clip": 0.069716677069664
+          }
+        }
+      },
+      "reproduced_validation": {
+        "selected_score": 0.928893550690826,
+        "metrics": {
+          "predictive_F_scored": 0.928893550690826,
+          "excess_kl_per_scored": 0.009683626020085748,
+          "bayes_gain_per_scored": 0.1361849187263016,
+          "realized_nll_scored": 0.5693759105560527,
+          "brier_scored": 0.19344370621512078,
+          "retrieval_accuracy": 0.4925013950892857,
+          "retrieval_normalized": 0.43611266121031744
+        },
+        "history": {
+          "1000": {
+            "predictive_F_scored": 0.034128884131848114,
+            "excess_kl_per_scored": 0.1315370794145865,
+            "bayes_gain_per_scored": 0.1361849187263016,
+            "realized_nll_scored": 0.6890123936572985,
+            "brier_scored": 0.2479427883662126,
+            "retrieval_accuracy": 0.8615199497767857,
+            "retrieval_normalized": 0.8461332775297619
+          },
+          "2000": {
+            "predictive_F_scored": 0.5564932473503592,
+            "excess_kl_per_scored": 0.06039893106415727,
+            "bayes_gain_per_scored": 0.1361849187263016,
+            "realized_nll_scored": 0.6203246105508448,
+            "brier_scored": 0.21566917162985652,
+            "retrieval_accuracy": 0.5643659319196429,
+            "retrieval_normalized": 0.515962146577381
+          },
+          "3000": {
+            "predictive_F_scored": 0.8607826625934192,
+            "excess_kl_per_scored": 0.018959301780007314,
+            "bayes_gain_per_scored": 0.1361849187263016,
+            "realized_nll_scored": 0.5783836832886948,
+            "brier_scored": 0.1970662148165801,
+            "retrieval_accuracy": 0.47548130580357145,
+            "retrieval_normalized": 0.4172014508928571
+          },
+          "6000": {
+            "predictive_F_scored": 0.8989536146587417,
+            "excess_kl_per_scored": 0.013760993775285817,
+            "bayes_gain_per_scored": 0.1361849187263016,
+            "realized_nll_scored": 0.5730356895811728,
+            "brier_scored": 0.1948013795612911,
+            "retrieval_accuracy": 0.47084263392857145,
+            "retrieval_normalized": 0.412047371031746
+          },
+          "8000": {
+            "predictive_F_scored": 0.8860987352240899,
+            "excess_kl_per_scored": 0.015511634486330281,
+            "bayes_gain_per_scored": 0.1361849187263016,
+            "realized_nll_scored": 0.5758095111264483,
+            "brier_scored": 0.19602795473820472,
+            "retrieval_accuracy": 0.49558803013392855,
+            "retrieval_normalized": 0.439542255704365
+          },
+          "10000": {
+            "predictive_F_scored": 0.9069302342969917,
+            "excess_kl_per_scored": 0.012674698478140121,
+            "bayes_gain_per_scored": 0.1361849187263016,
+            "realized_nll_scored": 0.5727731421632125,
+            "brier_scored": 0.1948323213807664,
+            "retrieval_accuracy": 0.518310546875,
+            "retrieval_normalized": 0.4647894965277778
+          },
+          "12000": {
+            "predictive_F_scored": 0.928893550690826,
+            "excess_kl_per_scored": 0.009683626020085748,
+            "bayes_gain_per_scored": 0.1361849187263016,
+            "realized_nll_scored": 0.5693759105560527,
+            "brier_scored": 0.19344370621512078,
+            "retrieval_accuracy": 0.4925013950892857,
+            "retrieval_normalized": 0.43611266121031744
+          }
+        },
+        "training_history": {
+          "1000": {
+            "loss": 1.0699313879013062,
+            "gradient_norm_before_clip": 1.364648461341858
+          },
+          "2000": {
+            "loss": 0.6077436208724976,
+            "gradient_norm_before_clip": 0.20780405402183533
+          },
+          "3000": {
+            "loss": 0.5902307033538818,
+            "gradient_norm_before_clip": 0.1640901267528534
+          },
+          "6000": {
+            "loss": 0.5609564185142517,
+            "gradient_norm_before_clip": 0.11187971383333206
+          },
+          "8000": {
+            "loss": 0.5838001370429993,
+            "gradient_norm_before_clip": 0.0937175378203392
+          },
+          "10000": {
+            "loss": 0.5821316838264465,
+            "gradient_norm_before_clip": 0.09522590041160583
+          },
+          "12000": {
+            "loss": 0.5451023578643799,
+            "gradient_norm_before_clip": 0.069716677069664
+          }
+        },
+        "all_scalar_diagnostics_match_exactly": true
+      },
+      "independent_test": {
+        "score": 0.9296087712573049,
+        "confidence_interval_95": [
+          0.9283547009945414,
+          0.930833791613812
+        ],
+        "episodes": 2048,
+        "seed": 2026091832,
+        "bootstrap_seed": 2026092832,
+        "original_classification_S_ge_0_8": true,
+        "test_classification_S_ge_0_8": true,
+        "classification_preserved": true,
+        "confidence_interval_crosses_0_8": false
+      }
+    },
+    {
+      "episode_array_row": 3,
+      "selection": {
+        "R": 64,
+        "Hd": 2048,
+        "d_state": 16,
+        "init_seed": 260906003,
+        "stream_base": 76200000,
+        "learning_rate": 0.003,
+        "checkpoint": 12000,
+        "seed_index": 2,
+        "rate_index": 2,
+        "d_inner": 128,
+        "n_heads": 16
+      },
+      "cell": {
+        "family": "mamba2",
+        "R": 64,
+        "Hd": 2048,
+        "seed": 2,
+        "lr": 0.003,
+        "mechanism": "T1W1R1",
+        "d_conv": 1,
+        "initialization": 260906003,
+        "stream_base": 76200000
+      },
+      "validation_seed": 1031032,
+      "original_validation": {
+        "selected_score": 0.9341181745871853,
+        "metrics": {
+          "predictive_F_scored": 0.9341181745871853,
+          "excess_kl_per_scored": 0.008974199260044015,
+          "bayes_gain_per_scored": 0.1362166151865372,
+          "realized_nll_scored": 0.566196104086582,
+          "brier_scored": 0.19205379695643168,
+          "retrieval_accuracy": 0.4620157877604167,
+          "retrieval_normalized": 0.4022397641782407
+        },
+        "history": {
+          "1000": {
+            "predictive_F_scored": 0.02674248771989629,
+            "excess_kl_per_scored": 0.13257384402766537,
+            "bayes_gain_per_scored": 0.1362166151865372,
+            "realized_nll_scored": 0.6889391009386113,
+            "brier_scored": 0.24790311284751806,
+            "retrieval_accuracy": 0.6571044921875,
+            "retrieval_normalized": 0.6190049913194444
+          },
+          "2000": {
+            "predictive_F_scored": 0.6831098580350446,
+            "excess_kl_per_scored": 0.04316570252444746,
+            "bayes_gain_per_scored": 0.1362166151865372,
+            "realized_nll_scored": 0.5990499841523412,
+            "brier_scored": 0.20589562804645625,
+            "retrieval_accuracy": 0.4632568359375,
+            "retrieval_normalized": 0.4036187065972222
+          },
+          "3000": {
+            "predictive_F_scored": 0.8441342788746973,
+            "excess_kl_per_scored": 0.021231500955297484,
+            "bayes_gain_per_scored": 0.1362166151865372,
+            "realized_nll_scored": 0.5773413870277931,
+            "brier_scored": 0.19658999068189265,
+            "retrieval_accuracy": 0.53472900390625,
+            "retrieval_normalized": 0.4830322265625
+          },
+          "6000": {
+            "predictive_F_scored": 0.8849862758492489,
+            "excess_kl_per_scored": 0.01566678020381339,
+            "bayes_gain_per_scored": 0.1362166151865372,
+            "realized_nll_scored": 0.5733987395723553,
+            "brier_scored": 0.19498385206782334,
+            "retrieval_accuracy": 0.4717610677083333,
+            "retrieval_normalized": 0.4130678530092592
+          },
+          "8000": {
+            "predictive_F_scored": 0.9095922674945331,
+            "excess_kl_per_scored": 0.01231503530858457,
+            "bayes_gain_per_scored": 0.1362166151865372,
+            "realized_nll_scored": 0.5696332106252181,
+            "brier_scored": 0.19350755376517345,
+            "retrieval_accuracy": 0.5243123372395834,
+            "retrieval_normalized": 0.471458152488426
+          },
+          "10000": {
+            "predictive_F_scored": 0.9309215517246674,
+            "excess_kl_per_scored": 0.009409632406404087,
+            "bayes_gain_per_scored": 0.1362166151865372,
+            "realized_nll_scored": 0.5668503486298857,
+            "brier_scored": 0.19229274889257844,
+            "retrieval_accuracy": 0.5774129231770834,
+            "retrieval_normalized": 0.5304588035300927
+          },
+          "12000": {
+            "predictive_F_scored": 0.9341181745871853,
+            "excess_kl_per_scored": 0.008974199260044015,
+            "bayes_gain_per_scored": 0.1362166151865372,
+            "realized_nll_scored": 0.566196104086582,
+            "brier_scored": 0.19205379695643168,
+            "retrieval_accuracy": 0.4620157877604167,
+            "retrieval_normalized": 0.4022397641782407
+          }
+        },
+        "training_history": {
+          "1000": {
+            "loss": 1.5981855392456055,
+            "gradient_norm_before_clip": 1.3005729913711548
+          },
+          "2000": {
+            "loss": 0.6014626026153564,
+            "gradient_norm_before_clip": 0.21801039576530457
+          },
+          "3000": {
+            "loss": 0.5800084471702576,
+            "gradient_norm_before_clip": 0.1362706571817398
+          },
+          "6000": {
+            "loss": 0.5782484412193298,
+            "gradient_norm_before_clip": 0.1141270101070404
+          },
+          "8000": {
+            "loss": 0.5498961806297302,
+            "gradient_norm_before_clip": 0.08646825700998306
+          },
+          "10000": {
+            "loss": 0.5602862238883972,
+            "gradient_norm_before_clip": 0.07714921236038208
+          },
+          "12000": {
+            "loss": 0.5827426910400391,
+            "gradient_norm_before_clip": 0.08147456496953964
+          }
+        }
+      },
+      "reproduced_validation": {
+        "selected_score": 0.9341181745871853,
+        "metrics": {
+          "predictive_F_scored": 0.9341181745871853,
+          "excess_kl_per_scored": 0.008974199260044015,
+          "bayes_gain_per_scored": 0.1362166151865372,
+          "realized_nll_scored": 0.566196104086582,
+          "brier_scored": 0.19205379695643168,
+          "retrieval_accuracy": 0.4620157877604167,
+          "retrieval_normalized": 0.4022397641782407
+        },
+        "history": {
+          "1000": {
+            "predictive_F_scored": 0.02674248771989629,
+            "excess_kl_per_scored": 0.13257384402766537,
+            "bayes_gain_per_scored": 0.1362166151865372,
+            "realized_nll_scored": 0.6889391009386113,
+            "brier_scored": 0.24790311284751806,
+            "retrieval_accuracy": 0.6571044921875,
+            "retrieval_normalized": 0.6190049913194444
+          },
+          "2000": {
+            "predictive_F_scored": 0.6831098580350446,
+            "excess_kl_per_scored": 0.04316570252444746,
+            "bayes_gain_per_scored": 0.1362166151865372,
+            "realized_nll_scored": 0.5990499841523412,
+            "brier_scored": 0.20589562804645625,
+            "retrieval_accuracy": 0.4632568359375,
+            "retrieval_normalized": 0.4036187065972222
+          },
+          "3000": {
+            "predictive_F_scored": 0.8441342788746973,
+            "excess_kl_per_scored": 0.021231500955297484,
+            "bayes_gain_per_scored": 0.1362166151865372,
+            "realized_nll_scored": 0.5773413870277931,
+            "brier_scored": 0.19658999068189265,
+            "retrieval_accuracy": 0.53472900390625,
+            "retrieval_normalized": 0.4830322265625
+          },
+          "6000": {
+            "predictive_F_scored": 0.8849862758492489,
+            "excess_kl_per_scored": 0.01566678020381339,
+            "bayes_gain_per_scored": 0.1362166151865372,
+            "realized_nll_scored": 0.5733987395723553,
+            "brier_scored": 0.19498385206782334,
+            "retrieval_accuracy": 0.4717610677083333,
+            "retrieval_normalized": 0.4130678530092592
+          },
+          "8000": {
+            "predictive_F_scored": 0.9095922674945331,
+            "excess_kl_per_scored": 0.01231503530858457,
+            "bayes_gain_per_scored": 0.1362166151865372,
+            "realized_nll_scored": 0.5696332106252181,
+            "brier_scored": 0.19350755376517345,
+            "retrieval_accuracy": 0.5243123372395834,
+            "retrieval_normalized": 0.471458152488426
+          },
+          "10000": {
+            "predictive_F_scored": 0.9309215517246674,
+            "excess_kl_per_scored": 0.009409632406404087,
+            "bayes_gain_per_scored": 0.1362166151865372,
+            "realized_nll_scored": 0.5668503486298857,
+            "brier_scored": 0.19229274889257844,
+            "retrieval_accuracy": 0.5774129231770834,
+            "retrieval_normalized": 0.5304588035300927
+          },
+          "12000": {
+            "predictive_F_scored": 0.9341181745871853,
+            "excess_kl_per_scored": 0.008974199260044015,
+            "bayes_gain_per_scored": 0.1362166151865372,
+            "realized_nll_scored": 0.566196104086582,
+            "brier_scored": 0.19205379695643168,
+            "retrieval_accuracy": 0.4620157877604167,
+            "retrieval_normalized": 0.4022397641782407
+          }
+        },
+        "training_history": {
+          "1000": {
+            "loss": 1.5981855392456055,
+            "gradient_norm_before_clip": 1.3005729913711548
+          },
+          "2000": {
+            "loss": 0.6014626026153564,
+            "gradient_norm_before_clip": 0.21801039576530457
+          },
+          "3000": {
+            "loss": 0.5800084471702576,
+            "gradient_norm_before_clip": 0.1362706571817398
+          },
+          "6000": {
+            "loss": 0.5782484412193298,
+            "gradient_norm_before_clip": 0.1141270101070404
+          },
+          "8000": {
+            "loss": 0.5498961806297302,
+            "gradient_norm_before_clip": 0.08646825700998306
+          },
+          "10000": {
+            "loss": 0.5602862238883972,
+            "gradient_norm_before_clip": 0.07714921236038208
+          },
+          "12000": {
+            "loss": 0.5827426910400391,
+            "gradient_norm_before_clip": 0.08147456496953964
+          }
+        },
+        "all_scalar_diagnostics_match_exactly": true
+      },
+      "independent_test": {
+        "score": 0.9300359829080221,
+        "confidence_interval_95": [
+          0.9286928102501906,
+          0.9313207502842241
+        ],
+        "episodes": 2048,
+        "seed": 2026091864,
+        "bootstrap_seed": 2026092864,
+        "original_classification_S_ge_0_8": true,
+        "test_classification_S_ge_0_8": true,
+        "classification_preserved": true,
+        "confidence_interval_crosses_0_8": false
+      }
+    },
+    {
+      "episode_array_row": 4,
+      "selection": {
+        "R": 128,
+        "Hd": 8192,
+        "d_state": 64,
+        "init_seed": 260906001,
+        "stream_base": 77000000,
+        "learning_rate": 0.003,
+        "checkpoint": 10000,
+        "seed_index": 0,
+        "rate_index": 2,
+        "d_inner": 128,
+        "n_heads": 16
+      },
+      "cell": {
+        "family": "mamba2",
+        "R": 128,
+        "Hd": 8192,
+        "seed": 0,
+        "lr": 0.003,
+        "mechanism": "T1W1R1",
+        "d_conv": 1,
+        "initialization": 260906001,
+        "stream_base": 77000000
+      },
+      "validation_seed": 1031096,
+      "original_validation": {
+        "selected_score": 0.9711699339489542,
+        "metrics": {
+          "predictive_F_scored": 0.9711699339489542,
+          "excess_kl_per_scored": 0.0036225367616803074,
+          "bayes_gain_per_scored": 0.12565135144908557,
+          "realized_nll_scored": 0.5664327327872813,
+          "brier_scored": 0.1919993234519608,
+          "retrieval_accuracy": 0.917083740234375,
+          "retrieval_normalized": 0.9078708224826388
+        },
+        "history": {
+          "1000": {
+            "predictive_F_scored": -0.001846172557051995,
+            "excess_kl_per_scored": 0.12588332552588738,
+            "bayes_gain_per_scored": 0.12565135144908557,
+            "realized_nll_scored": 0.6932680681312178,
+            "brier_scored": 0.2500602536008576,
+            "retrieval_accuracy": 0.92315673828125,
+            "retrieval_normalized": 0.9146185980902778
+          },
+          "2000": {
+            "predictive_F_scored": 0.07950700980691539,
+            "excess_kl_per_scored": 0.11566118821717095,
+            "bayes_gain_per_scored": 0.12565135144908557,
+            "realized_nll_scored": 0.6824768442756433,
+            "brier_scored": 0.24472001198320842,
+            "retrieval_accuracy": 0.327972412109375,
+            "retrieval_normalized": 0.2533026801215278
+          },
+          "3000": {
+            "predictive_F_scored": 0.8801104129644702,
+            "excess_kl_per_scored": 0.015064288635687085,
+            "bayes_gain_per_scored": 0.12565135144908557,
+            "realized_nll_scored": 0.5794372617528959,
+            "brier_scored": 0.19729201009549985,
+            "retrieval_accuracy": 0.793426513671875,
+            "retrieval_normalized": 0.7704739040798612
+          },
+          "6000": {
+            "predictive_F_scored": 0.9565602478058927,
+            "excess_kl_per_scored": 0.005458263569802963,
+            "bayes_gain_per_scored": 0.12565135144908557,
+            "realized_nll_scored": 0.5695525624651723,
+            "brier_scored": 0.19335009990305954,
+            "retrieval_accuracy": 0.944915771484375,
+            "retrieval_normalized": 0.9387953016493056
+          },
+          "8000": {
+            "predictive_F_scored": 0.96192267320049,
+            "excess_kl_per_scored": 0.004784467571926916,
+            "bayes_gain_per_scored": 0.12565135144908557,
+            "realized_nll_scored": 0.5678399761298054,
+            "brier_scored": 0.19271429906621926,
+            "retrieval_accuracy": 0.936798095703125,
+            "retrieval_normalized": 0.9297756618923612
+          },
+          "10000": {
+            "predictive_F_scored": 0.9711699339489542,
+            "excess_kl_per_scored": 0.0036225367616803074,
+            "bayes_gain_per_scored": 0.12565135144908557,
+            "realized_nll_scored": 0.5664327327872813,
+            "brier_scored": 0.1919993234519608,
+            "retrieval_accuracy": 0.917083740234375,
+            "retrieval_normalized": 0.9078708224826388
+          },
+          "12000": {
+            "predictive_F_scored": 0.9657142927791292,
+            "excess_kl_per_scored": 0.004308045447690081,
+            "bayes_gain_per_scored": 0.12565135144908557,
+            "realized_nll_scored": 0.5680017579759484,
+            "brier_scored": 0.19259393963952748,
+            "retrieval_accuracy": 0.679840087890625,
+            "retrieval_normalized": 0.6442667643229166
+          }
+        },
+        "training_history": {
+          "1000": {
+            "loss": 0.8872913122177124,
+            "gradient_norm_before_clip": 1.0986149311065674
+          },
+          "2000": {
+            "loss": 0.6708921790122986,
+            "gradient_norm_before_clip": 0.057881616055965424
+          },
+          "3000": {
+            "loss": 0.598656177520752,
+            "gradient_norm_before_clip": 0.1188843846321106
+          },
+          "6000": {
+            "loss": 0.5616519451141357,
+            "gradient_norm_before_clip": 0.0710708498954773
+          },
+          "8000": {
+            "loss": 0.5501934289932251,
+            "gradient_norm_before_clip": 0.05657852813601494
+          },
+          "10000": {
+            "loss": 0.5581160187721252,
+            "gradient_norm_before_clip": 0.05331293120980263
+          },
+          "12000": {
+            "loss": 0.5730772018432617,
+            "gradient_norm_before_clip": 0.05837297812104225
+          }
+        }
+      },
+      "reproduced_validation": {
+        "selected_score": 0.9711699339489542,
+        "metrics": {
+          "predictive_F_scored": 0.9711699339489542,
+          "excess_kl_per_scored": 0.0036225367616803074,
+          "bayes_gain_per_scored": 0.12565135144908557,
+          "realized_nll_scored": 0.5664327327872813,
+          "brier_scored": 0.1919993234519608,
+          "retrieval_accuracy": 0.917083740234375,
+          "retrieval_normalized": 0.9078708224826388
+        },
+        "history": {
+          "1000": {
+            "predictive_F_scored": -0.001846172557051995,
+            "excess_kl_per_scored": 0.12588332552588738,
+            "bayes_gain_per_scored": 0.12565135144908557,
+            "realized_nll_scored": 0.6932680681312178,
+            "brier_scored": 0.2500602536008576,
+            "retrieval_accuracy": 0.92315673828125,
+            "retrieval_normalized": 0.9146185980902778
+          },
+          "2000": {
+            "predictive_F_scored": 0.07950700980691539,
+            "excess_kl_per_scored": 0.11566118821717095,
+            "bayes_gain_per_scored": 0.12565135144908557,
+            "realized_nll_scored": 0.6824768442756433,
+            "brier_scored": 0.24472001198320842,
+            "retrieval_accuracy": 0.327972412109375,
+            "retrieval_normalized": 0.2533026801215278
+          },
+          "3000": {
+            "predictive_F_scored": 0.8801104129644702,
+            "excess_kl_per_scored": 0.015064288635687085,
+            "bayes_gain_per_scored": 0.12565135144908557,
+            "realized_nll_scored": 0.5794372617528959,
+            "brier_scored": 0.19729201009549985,
+            "retrieval_accuracy": 0.793426513671875,
+            "retrieval_normalized": 0.7704739040798612
+          },
+          "6000": {
+            "predictive_F_scored": 0.9565602478058927,
+            "excess_kl_per_scored": 0.005458263569802963,
+            "bayes_gain_per_scored": 0.12565135144908557,
+            "realized_nll_scored": 0.5695525624651723,
+            "brier_scored": 0.19335009990305954,
+            "retrieval_accuracy": 0.944915771484375,
+            "retrieval_normalized": 0.9387953016493056
+          },
+          "8000": {
+            "predictive_F_scored": 0.96192267320049,
+            "excess_kl_per_scored": 0.004784467571926916,
+            "bayes_gain_per_scored": 0.12565135144908557,
+            "realized_nll_scored": 0.5678399761298054,
+            "brier_scored": 0.19271429906621926,
+            "retrieval_accuracy": 0.936798095703125,
+            "retrieval_normalized": 0.9297756618923612
+          },
+          "10000": {
+            "predictive_F_scored": 0.9711699339489542,
+            "excess_kl_per_scored": 0.0036225367616803074,
+            "bayes_gain_per_scored": 0.12565135144908557,
+            "realized_nll_scored": 0.5664327327872813,
+            "brier_scored": 0.1919993234519608,
+            "retrieval_accuracy": 0.917083740234375,
+            "retrieval_normalized": 0.9078708224826388
+          }
+        },
+        "training_history": {
+          "1000": {
+            "loss": 0.8872913122177124,
+            "gradient_norm_before_clip": 1.0986149311065674
+          },
+          "2000": {
+            "loss": 0.6708921790122986,
+            "gradient_norm_before_clip": 0.057881616055965424
+          },
+          "3000": {
+            "loss": 0.598656177520752,
+            "gradient_norm_before_clip": 0.1188843846321106
+          },
+          "6000": {
+            "loss": 0.5616519451141357,
+            "gradient_norm_before_clip": 0.0710708498954773
+          },
+          "8000": {
+            "loss": 0.5501934289932251,
+            "gradient_norm_before_clip": 0.05657852813601494
+          },
+          "10000": {
+            "loss": 0.5581160187721252,
+            "gradient_norm_before_clip": 0.05331293120980263
+          }
+        },
+        "all_scalar_diagnostics_match_exactly": true
+      },
+      "independent_test": {
+        "score": 0.9709377128002556,
+        "confidence_interval_95": [
+          0.9704234326873791,
+          0.9714516659566164
+        ],
+        "episodes": 2048,
+        "seed": 2026091928,
+        "bootstrap_seed": 2026092928,
+        "original_classification_S_ge_0_8": true,
+        "test_classification_S_ge_0_8": true,
+        "classification_preserved": true,
+        "confidence_interval_crosses_0_8": false
+      }
+    }
+  ]
+}
