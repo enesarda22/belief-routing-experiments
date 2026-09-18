@@ -1,0 +1,594 @@
+{
+  "description": "Case 1 analytical attention L-star sweep",
+  "config": {
+    "horizons": [
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "window_ratios": [
+      {
+        "label": "1/4",
+        "value": 0.25
+      },
+      {
+        "label": "1/2",
+        "value": 0.5
+      },
+      {
+        "label": "1/sqrt(2)",
+        "value": 0.7071067811865476
+      },
+      {
+        "label": "1",
+        "value": 1.0
+      },
+      {
+        "label": "sqrt(2)",
+        "value": 1.4142135623730951
+      },
+      {
+        "label": "2",
+        "value": 2.0
+      },
+      {
+        "label": "4",
+        "value": 4.0
+      }
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "world": {
+      "sigma_x": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "sigma_theta": [
+        [
+          2.5,
+          -1.5
+        ],
+        [
+          -1.5,
+          2.5
+        ]
+      ],
+      "noise_variance": 1.0
+    },
+    "model": {
+      "residual_dim": 6,
+      "head_dim": 2,
+      "num_heads": 1,
+      "use_position_bias": false
+    },
+    "training": {
+      "steps": 5000,
+      "tokens_per_step": 32768,
+      "minimum_batch_size": 8,
+      "maximum_batch_size": 64,
+      "learning_rate": 0.001,
+      "gradient_clip": 5.0,
+      "evaluation_episodes": 1024,
+      "evaluation_tokens_per_batch": 131072
+    }
+  },
+  "cells": 140,
+  "groups": [
+    {
+      "horizon": 512,
+      "ratio_label": "1/4",
+      "requested_ratio": 0.25,
+      "realized_ratio": 0.2490791865581518,
+      "context_length": 18,
+      "mean_regret": 649.8471328735352,
+      "standard_error": 94.50954456857707,
+      "seed_regrets": [
+        804.3309478759766,
+        418.81885528564453,
+        804.0557708740234,
+        804.1543731689453,
+        417.87571716308594
+      ],
+      "uniform_witness_regret": 506.923828125,
+      "uniform_witness_pre_bayes_cost": 503.0740661621094
+    },
+    {
+      "horizon": 512,
+      "ratio_label": "1/2",
+      "requested_ratio": 0.5,
+      "realized_ratio": 0.4981583731163036,
+      "context_length": 36,
+      "mean_regret": 528.5512916564942,
+      "standard_error": 108.21594037032831,
+      "seed_regrets": [
+        705.5247192382812,
+        263.9746856689453,
+        705.0174407958984,
+        705.2586822509766,
+        262.98093032836914
+      ],
+      "uniform_witness_regret": 284.1056327819824,
+      "uniform_witness_pre_bayes_cost": 291.03704833984375
+    },
+    {
+      "horizon": 512,
+      "ratio_label": "1/sqrt(2)",
+      "requested_ratio": 0.7071067811865476,
+      "realized_ratio": 0.7057243619147635,
+      "context_length": 51,
+      "mean_regret": 502.93044509887693,
+      "standard_error": 112.35165945736524,
+      "seed_regrets": [
+        686.7216339111328,
+        228.61745834350586,
+        686.1092071533203,
+        686.3670349121094,
+        226.8368911743164
+      ],
+      "uniform_witness_regret": 235.66737747192383,
+      "uniform_witness_pre_bayes_cost": 244.84967041015625
+    },
+    {
+      "horizon": 512,
+      "ratio_label": "1",
+      "requested_ratio": 1.0,
+      "realized_ratio": 0.9963167462326072,
+      "context_length": 72,
+      "mean_regret": 498.69738998413084,
+      "standard_error": 114.86066604614712,
+      "seed_regrets": [
+        686.7200775146484,
+        218.0056915283203,
+        685.9347381591797,
+        686.1361236572266,
+        216.6903190612793
+      ],
+      "uniform_witness_regret": 219.64170837402344,
+      "uniform_witness_pre_bayes_cost": 230.01852416992188
+    },
+    {
+      "horizon": 512,
+      "ratio_label": "sqrt(2)",
+      "requested_ratio": 1.4142135623730951,
+      "realized_ratio": 1.411448723829527,
+      "context_length": 102,
+      "mean_regret": 516.840682220459,
+      "standard_error": 115.75811922589439,
+      "seed_regrets": [
+        706.4653625488281,
+        233.6012306213379,
+        705.5331878662109,
+        705.619384765625,
+        232.98424530029297
+      ],
+      "uniform_witness_regret": 234.08200454711914,
+      "uniform_witness_pre_bayes_cost": 244.42483520507812
+    },
+    {
+      "horizon": 512,
+      "ratio_label": "2",
+      "requested_ratio": 2.0,
+      "realized_ratio": 2.0064712250517784,
+      "context_length": 145,
+      "mean_regret": 559.7569107055664,
+      "standard_error": 114.76557899785142,
+      "seed_regrets": [
+        747.8484802246094,
+        278.56517028808594,
+        746.8297119140625,
+        746.8260040283203,
+        278.7151870727539
+      ],
+      "uniform_witness_regret": 281.46996307373047,
+      "uniform_witness_pre_bayes_cost": 290.7586364746094
+    },
+    {
+      "horizon": 512,
+      "ratio_label": "4",
+      "requested_ratio": 4.0,
+      "realized_ratio": 3.999104717516993,
+      "context_length": 289,
+      "mean_regret": 815.6039291381836,
+      "standard_error": 87.2366595946376,
+      "seed_regrets": [
+        902.9780426025391,
+        466.66109466552734,
+        902.1208648681641,
+        901.9865417480469,
+        904.2731018066406
+      ],
+      "uniform_witness_regret": 498.4458312988281,
+      "uniform_witness_pre_bayes_cost": 500.8166198730469
+    },
+    {
+      "horizon": 1024,
+      "ratio_label": "1/4",
+      "requested_ratio": 0.25,
+      "realized_ratio": 0.254403618253342,
+      "context_length": 26,
+      "mean_regret": 1132.7869033813477,
+      "standard_error": 205.44987564331967,
+      "seed_regrets": [
+        1469.4140625,
+        630.7290344238281,
+        1467.3478393554688,
+        1468.0905456542969,
+        628.3530349731445
+      ],
+      "uniform_witness_regret": 720.5443344116211,
+      "uniform_witness_pre_bayes_cost": 702.2307739257812
+    },
+    {
+      "horizon": 1024,
+      "ratio_label": "1/2",
+      "requested_ratio": 0.5,
+      "realized_ratio": 0.49902248195847854,
+      "context_length": 51,
+      "mean_regret": 953.7769607543945,
+      "standard_error": 228.14310930633155,
+      "seed_regrets": [
+        1327.9166259765625,
+        395.4196434020996,
+        1325.0019226074219,
+        1326.0781707763672,
+        394.4684410095215
+      ],
+      "uniform_witness_regret": 416.1082000732422,
+      "uniform_witness_pre_bayes_cost": 415.5163269042969
+    },
+    {
+      "horizon": 1024,
+      "ratio_label": "1/sqrt(2)",
+      "requested_ratio": 0.7071067811865476,
+      "realized_ratio": 0.7045023274707932,
+      "context_length": 72,
+      "mean_regret": 915.4538116455078,
+      "standard_error": 234.9288403812932,
+      "seed_regrets": [
+        1300.8560333251953,
+        340.20540618896484,
+        1297.7097473144531,
+        1298.7044830322266,
+        339.7933883666992
+      ],
+      "uniform_witness_regret": 348.46426010131836,
+      "uniform_witness_pre_bayes_cost": 350.90740966796875
+    },
+    {
+      "horizon": 1024,
+      "ratio_label": "1",
+      "requested_ratio": 1.0,
+      "realized_ratio": 0.9980449639169571,
+      "context_length": 102,
+      "mean_regret": 910.6322067260742,
+      "standard_error": 238.82713694237205,
+      "seed_regrets": [
+        1302.5585327148438,
+        325.649658203125,
+        1299.2853698730469,
+        1300.0589599609375,
+        325.60851287841797
+      ],
+      "uniform_witness_regret": 327.97853088378906,
+      "uniform_witness_pre_bayes_cost": 329.7581787109375
+    },
+    {
+      "horizon": 1024,
+      "ratio_label": "sqrt(2)",
+      "requested_ratio": 1.4142135623730951,
+      "realized_ratio": 1.418789409489792,
+      "context_length": 145,
+      "mean_regret": 939.0527435302735,
+      "standard_error": 239.44398574282164,
+      "seed_regrets": [
+        1332.000228881836,
+        349.68850326538086,
+        1328.8381958007812,
+        1329.3396911621094,
+        355.39709854125977
+      ],
+      "uniform_witness_regret": 350.30337142944336,
+      "uniform_witness_pre_bayes_cost": 350.7862243652344
+    },
+    {
+      "horizon": 1024,
+      "ratio_label": "2",
+      "requested_ratio": 2.0,
+      "realized_ratio": 1.9960899278339141,
+      "context_length": 204,
+      "mean_regret": 1000.4198722839355,
+      "standard_error": 238.2192828516043,
+      "seed_regrets": [
+        1391.507080078125,
+        414.0268440246582,
+        1388.2261352539062,
+        1388.5458679199219,
+        419.7934341430664
+      ],
+      "uniform_witness_regret": 416.61396408081055,
+      "uniform_witness_pre_bayes_cost": 414.37908935546875
+    },
+    {
+      "horizon": 1024,
+      "ratio_label": "4",
+      "requested_ratio": 4.0,
+      "realized_ratio": 4.001964610216033,
+      "context_length": 409,
+      "mean_regret": 1444.610775756836,
+      "standard_error": 185.41392106493493,
+      "seed_regrets": [
+        1631.2899322509766,
+        702.9606323242188,
+        1628.2803955078125,
+        1628.6004486083984,
+        1631.9224700927734
+      ],
+      "uniform_witness_regret": 730.5890350341797,
+      "uniform_witness_pre_bayes_cost": 713.2518310546875
+    },
+    {
+      "horizon": 2048,
+      "ratio_label": "1/4",
+      "requested_ratio": 0.25,
+      "realized_ratio": 0.2490791865581518,
+      "context_length": 36,
+      "mean_regret": 1982.8421012878418,
+      "standard_error": 417.4860253026725,
+      "seed_regrets": [
+        2668.126220703125,
+        959.686840057373,
+        2660.9933166503906,
+        2664.654609680176,
+        960.7495193481445
+      ],
+      "uniform_witness_regret": 1067.4600563049316,
+      "uniform_witness_pre_bayes_cost": 1016.370361328125
+    },
+    {
+      "horizon": 2048,
+      "ratio_label": "1/2",
+      "requested_ratio": 0.5,
+      "realized_ratio": 0.4981583731163036,
+      "context_length": 72,
+      "mean_regret": 1701.1452980041504,
+      "standard_error": 452.57662128696734,
+      "seed_regrets": [
+        2444.4303436279297,
+        586.9868659973145,
+        2435.779571533203,
+        2440.3625106811523,
+        598.1671981811523
+      ],
+      "uniform_witness_regret": 611.976490020752,
+      "uniform_witness_pre_bayes_cost": 592.6851806640625
+    },
+    {
+      "horizon": 2048,
+      "ratio_label": "1/sqrt(2)",
+      "requested_ratio": 0.7071067811865476,
+      "realized_ratio": 0.7057243619147635,
+      "context_length": 102,
+      "mean_regret": 1643.7918918609619,
+      "standard_error": 462.51558193098566,
+      "seed_regrets": [
+        2403.531478881836,
+        503.9858932495117,
+        2394.58243560791,
+        2399.0803146362305,
+        517.7793369293213
+      ],
+      "uniform_witness_regret": 514.4511871337891,
+      "uniform_witness_pre_bayes_cost": 500.42486572265625
+    },
+    {
+      "horizon": 2048,
+      "ratio_label": "1",
+      "requested_ratio": 1.0,
+      "realized_ratio": 1.0032356125258892,
+      "context_length": 145,
+      "mean_regret": 1634.6458137512207,
+      "standard_error": 468.0492566513884,
+      "seed_regrets": [
+        2403.7723693847656,
+        478.6842613220215,
+        2394.4197998046875,
+        2398.650177001953,
+        497.7024612426758
+      ],
+      "uniform_witness_regret": 482.0584468841553,
+      "uniform_witness_pre_bayes_cost": 470.8414001464844
+    },
+    {
+      "horizon": 2048,
+      "ratio_label": "sqrt(2)",
+      "requested_ratio": 1.4142135623730951,
+      "realized_ratio": 1.411448723829527,
+      "context_length": 204,
+      "mean_regret": 2055.1754817962646,
+      "standard_error": 385.8277529692815,
+      "seed_regrets": [
+        2445.603973388672,
+        511.87853813171387,
+        2435.905776977539,
+        2439.3721923828125,
+        2443.116928100586
+      ],
+      "uniform_witness_regret": 512.7035713195801,
+      "uniform_witness_pre_bayes_cost": 499.7124328613281
+    },
+    {
+      "horizon": 2048,
+      "ratio_label": "2",
+      "requested_ratio": 2.0,
+      "realized_ratio": 1.9995523587584965,
+      "context_length": 289,
+      "mean_regret": 2145.0234191894533,
+      "standard_error": 384.21102378641046,
+      "seed_regrets": [
+        2533.4751510620117,
+        608.1924133300781,
+        2524.5141220092773,
+        2527.240997314453,
+        2531.6944122314453
+      ],
+      "uniform_witness_regret": 609.7058715820312,
+      "uniform_witness_pre_bayes_cost": 591.1695556640625
+    },
+    {
+      "horizon": 2048,
+      "ratio_label": "4",
+      "requested_ratio": 4.0,
+      "realized_ratio": 3.999104717516993,
+      "context_length": 578,
+      "mean_regret": 2515.000666809082,
+      "standard_error": 370.1273335157323,
+      "seed_regrets": [
+        2889.742889404297,
+        1034.5046844482422,
+        2880.4596633911133,
+        2883.3694610595703,
+        2886.9266357421875
+      ],
+      "uniform_witness_regret": 1056.1295776367188,
+      "uniform_witness_pre_bayes_cost": 1012.5848388671875
+    },
+    {
+      "horizon": 4096,
+      "ratio_label": "1/4",
+      "requested_ratio": 0.25,
+      "realized_ratio": 0.24951124097923927,
+      "context_length": 51,
+      "mean_regret": 3307.369874191284,
+      "standard_error": 810.9593590160341,
+      "seed_regrets": [
+        4637.193031311035,
+        1319.1612377166748,
+        4624.955139160156,
+        4632.8221435546875,
+        1322.7178192138672
+      ],
+      "uniform_witness_regret": 1419.378849029541,
+      "uniform_witness_pre_bayes_cost": 1439.516357421875
+    },
+    {
+      "horizon": 4096,
+      "ratio_label": "1/2",
+      "requested_ratio": 0.5,
+      "realized_ratio": 0.49902248195847854,
+      "context_length": 102,
+      "mean_regret": 2915.8063091278077,
+      "standard_error": 863.089637991637,
+      "seed_regrets": [
+        4328.749656677246,
+        798.2281112670898,
+        4319.360641479492,
+        4327.556259155273,
+        805.1368770599365
+      ],
+      "uniform_witness_regret": 820.1118850708008,
+      "uniform_witness_pre_bayes_cost": 841.7581787109375
+    },
+    {
+      "horizon": 4096,
+      "ratio_label": "1/sqrt(2)",
+      "requested_ratio": 0.7071067811865476,
+      "realized_ratio": 0.709394704744896,
+      "context_length": 145,
+      "mean_regret": 2839.116450881958,
+      "standard_error": 875.5723837308785,
+      "seed_regrets": [
+        4271.972381591797,
+        680.9674777984619,
+        4263.490562438965,
+        4271.2406005859375,
+        707.9112319946289
+      ],
+      "uniform_witness_regret": 689.3413887023926,
+      "uniform_witness_pre_bayes_cost": 710.9517211914062
+    },
+    {
+      "horizon": 4096,
+      "ratio_label": "1",
+      "requested_ratio": 1.0,
+      "realized_ratio": 0.9980449639169571,
+      "context_length": 204,
+      "mean_regret": 2835.269561958313,
+      "standard_error": 878.677790631302,
+      "seed_regrets": [
+        4273.690994262695,
+        660.5864686965942,
+        4264.726921081543,
+        4271.868553161621,
+        705.4748725891113
+      ],
+      "uniform_witness_regret": 650.5877981185913,
+      "uniform_witness_pre_bayes_cost": 670.3790893554688
+    },
+    {
+      "horizon": 4096,
+      "ratio_label": "sqrt(2)",
+      "requested_ratio": 1.4142135623730951,
+      "realized_ratio": 1.4138970322156892,
+      "context_length": 289,
+      "mean_regret": 2879.552084159851,
+      "standard_error": 885.8492378563573,
+      "seed_regrets": [
+        4329.1336669921875,
+        693.3163194656372,
+        4321.281288146973,
+        4327.919258117676,
+        726.1098880767822
+      ],
+      "uniform_witness_regret": 692.788083076477,
+      "uniform_witness_pre_bayes_cost": 711.64013671875
+    },
+    {
+      "horizon": 4096,
+      "ratio_label": "2",
+      "requested_ratio": 2.0,
+      "realized_ratio": 2.0009823051080167,
+      "context_length": 409,
+      "mean_regret": 3722.8631969451903,
+      "standard_error": 725.2189860467922,
+      "seed_regrets": [
+        4447.863296508789,
+        822.001256942749,
+        4441.537521362305,
+        4447.220085144043,
+        4455.693824768066
+      ],
+      "uniform_witness_regret": 822.2605514526367,
+      "uniform_witness_pre_bayes_cost": 840.9388427734375
+    },
+    {
+      "horizon": 4096,
+      "ratio_label": "4",
+      "requested_ratio": 4.0,
+      "realized_ratio": 4.001964610216033,
+      "context_length": 818,
+      "mean_regret": 4229.209189605713,
+      "standard_error": 707.0788506174689,
+      "seed_regrets": [
+        4935.08610534668,
+        1400.9011726379395,
+        4931.471580505371,
+        4937.112693786621,
+        4941.474395751953
+      ],
+      "uniform_witness_regret": 1418.5908527374268,
+      "uniform_witness_pre_bayes_cost": 1437.469482421875
+    }
+  ]
+}

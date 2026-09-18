@@ -1,0 +1,61 @@
+{
+  "horizon": 4096,
+  "lags": [
+    1,
+    500
+  ],
+  "selection": "lowest validation cumulative regret",
+  "attention": {
+    "seed": 1,
+    "context_length": 204,
+    "cumulative_regret": 660.5864686965942,
+    "seed_regrets": {
+      "0": 4273.690994262695,
+      "1": 660.5864686965942,
+      "2": 4264.726921081543,
+      "3": 4271.868553161621,
+      "4": 705.4748725891113
+    }
+  },
+  "ssm": {
+    "seed": 2,
+    "cumulative_regret": 556.3619174957275,
+    "seed_regrets": {
+      "0": 571.0533590316772,
+      "1": 783.9002227783203,
+      "2": 556.3619174957275,
+      "3": 724.3460750579834,
+      "4": 4204.55778503418
+    },
+    "optimal_decays": [
+      0.9941116923833343,
+      0.9901664703605666
+    ]
+  },
+  "behavioral_probe": {
+    "description": "held-out kernel-only ridge projection, without intercept or affine terms",
+    "regression": "kernel_only",
+    "episodes": 8192,
+    "validation_episodes": 2048,
+    "sequence_length": 501,
+    "seed": 20260904,
+    "ridge_fraction": 0.01,
+    "ridge_strength": 81.92,
+    "bootstrap_replicates": 100,
+    "attention": {
+      "checkpoint_seed": 1,
+      "context_length": 204,
+      "r_squared": 0.999622839613745,
+      "validation_r_squared": 0.9992053276292052,
+      "relative_error_to_theory": 0.13491020510359536,
+      "off_diagonal_energy_fraction": 0.009066274989217107
+    },
+    "ssm": {
+      "checkpoint_seed": 2,
+      "r_squared": 0.9997123506165391,
+      "validation_r_squared": 0.9992304309972427,
+      "relative_error_to_theory": 0.15602517727681242,
+      "off_diagonal_energy_fraction": 0.012157084166549184
+    }
+  }
+}

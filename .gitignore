@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+tmp/
+
+# Recreated by the plotting commands.
+figures/*.pdf
+figures/*.png
+
+# Recreated by the training commands.
+outputs/
+results/
+logs/

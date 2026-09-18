@@ -1,0 +1,128 @@
+{
+  "task": {
+    "arms": 10,
+    "sequence_length": 256,
+    "schedule": "cyclic",
+    "codebook_seed": 4242,
+    "key_dimensions": {"8": 6, "16": 8, "32": 11, "64": 14, "128": 20},
+    "mechanism_tokens": "staggered query/write tokens",
+    "scaling_tokens": "staggered query/write tokens"
+  },
+  "metric": {
+    "name": "Bayes-normalized cumulative excess-loss score",
+    "formula": "1 - sum KL(Bayes || model) / sum KL(Bayes || 1/2)",
+    "scored_steps": "steps where routed feedback has arrived",
+    "higher_is_better": true,
+    "success_threshold": 0.8
+  },
+  "shared_training": {
+    "batch_size": 32,
+    "optimizer": "AdamW",
+    "gradient_clip": 5.0,
+    "source_key_auxiliary_loss_until": 1000,
+    "source_key_auxiliary_weight": 1.0,
+    "validation_episodes": 256
+  },
+  "transformer_training": {
+    "parent_context": 256,
+    "parent_step": 6000,
+    "steps": 12000,
+    "checkpoints": [3000, 6000, 9000, 12000],
+    "learning_rates": [0.0001, 0.0003, 0.0005, 0.001, 0.003, 0.01, 0.03, 0.1],
+    "paired_seeds": [
+      {"initialization": 926091211, "stream_base": 191000000},
+      {"initialization": 926091212, "stream_base": 192000000},
+      {"initialization": 926091213, "stream_base": 193000000}
+    ],
+    "optimizer": {"betas": [0.9, 0.999], "eps": 1e-8, "weight_decay": 0.01, "foreach": false, "fused": false},
+    "rope": {"theta": 100000, "position_scale": 64, "rotary_dim": null},
+    "selection_seed_base": 1031000,
+    "fresh_seed_base": 991209281,
+    "fresh_episodes": 2048,
+    "bank_seeds": "base + R - 32",
+    "initialization": "random; no positional hint; softmax and linear share the same initial weights",
+    "continuation": "every finite L256 parent continues at each target with exact weights, Adam state and RNG; global updates 6001..12000; no reinitialization or auxiliary-loss restart",
+    "selection": "maximum finite final-step validation score across three identities and eight rates; display the same candidate's independent fresh score; no earlier checkpoint selection",
+    "scaling_reproduction": "train all 1320 candidates from scratch; the original scaling sweep reused 120 identical R32 heatmap continuations, not new independent runs"
+  },
+  "mechanism_heatmaps": {
+    "validation_seed": 1031000,
+    "transformer": {
+      "mechanisms": ["linear", "softmax"],
+      "context_lengths": [16, 20, 24, 28, 32, 33, 36, 40, 48, 63, 64, 128, 256],
+      "Hd": [4, 8, 10, 12, 16],
+      "display_Hd": [8, 10, 12, 16],
+      "candidate_keys": 32,
+      "heads": 2,
+      "layers": 2,
+      "feedforward_width": "4*Hd"
+    },
+    "mamba2": {
+      "mechanisms": ["T0W0R1", "T1W1R1"],
+      "Hd": [128, 256, 384, 512, 1024, 2048],
+      "d_conv": [1, 4, 8, 16],
+      "candidate_keys": 32,
+      "d_model": 64,
+      "d_inner": 128,
+      "head_dimension": 8,
+      "layers": 2,
+      "chunk_size": 32,
+      "transition": "token independent in T0W0R1; token dependent in full stock T1W1R1",
+      "read_gate_scope": "full output including the common SiLU D skip",
+      "convolution_initialization": "causal identity",
+      "nested_initialization_from_d_state": 32,
+      "A_log_seed_base": 132000000,
+      "layer2_initial_retention": 0.999,
+      "steps": 12000,
+      "checkpoints": [1000, 2000, 3000, 6000, 8000, 10000, 12000],
+      "learning_rates": [0.0003, 0.001, 0.003],
+      "paired_seeds": [
+        {"initialization": 1331101, "stream_base": 6321000},
+        {"initialization": 1331102, "stream_base": 6421000},
+        {"initialization": 1331103, "stream_base": 6521000},
+        {"initialization": 1331104, "stream_base": 6621000},
+        {"initialization": 1331105, "stream_base": 6721000},
+        {"initialization": 1331106, "stream_base": 6821000},
+        {"initialization": 1331107, "stream_base": 6921000},
+        {"initialization": 1331108, "stream_base": 7021000}
+      ],
+      "selection": "maximum finite validation score over eight identities, three learning rates, and seven checkpoints; earlier finite checkpoints survive later divergence"
+    }
+  },
+  "resource_scaling": {
+    "candidate_keys": [8, 16, 32, 64, 128],
+    "sequence_length": 256,
+    "learning_rates": [0.0003, 0.001, 0.003],
+    "seeds": 8,
+    "initialization_seed_base": 260906001,
+    "training_seed_base": 73000000,
+    "validation_seed_base": 1031000,
+    "steps": 12000,
+    "checkpoints": [1000, 2000, 3000, 6000, 8000, 10000, 12000],
+    "transformer": {
+      "mechanism": "softmax",
+      "context_length": 256,
+      "heads": 2,
+      "layers": 2,
+      "Hd": [2, 4, 6, 8, 10, 12, 16, 24, 32, 48, 64],
+      "selection": "smallest tested Hd whose final-validation-selected candidate reaches 0.8; fresh evaluation confirms or fails to confirm that width but never selects it"
+    },
+    "mamba2": {
+      "mechanism": "stock selective Mamba-2",
+      "d_model": 64,
+      "d_inner": 128,
+      "head_dimension": 8,
+      "d_conv": 1,
+      "layers": 2,
+      "chunk_size": 32,
+      "convolution_initialization": "causal identity",
+      "nested_initialization_from_d_state": 128,
+      "A_log_seed_base": 132000000,
+      "layer2_initial_retention": 0.999,
+      "Hd": [128, 256, 384, 512, 1024, 2048, 4096, 8192, 16384],
+      "small_inner_Hd": [8, 16, 32, 64],
+      "small_inner_initialization": "R=8,16 only: d_state=1, d_inner=Hd; unrescaled channel prefixes of the matched Hd=128 initialization"
+    },
+    "mamba2_selection": "smallest swept Hd with a finite validation score at least 0.8 over eight identities, three learning rates, and seven checkpoints; earlier finite checkpoints survive later divergence; older protocol, not matched to the RoPE training menu"
+  }
+}

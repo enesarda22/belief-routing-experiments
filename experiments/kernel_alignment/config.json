@@ -1,0 +1,83 @@
+{
+  "sequence_length": 128,
+  "training_steps": 600,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "gradient_clip": 5.0,
+  "checkpoints": [0, 25, 50, 100, 200, 400, 600],
+  "paired_seeds": [5900, 5901, 5902, 5903, 5904, 5905, 5906, 5907, 5908, 5909],
+  "counter_alignment_strength": 0.5,
+  "evaluation_episodes": 8192,
+  "evaluation_batch_size": 256,
+  "protocol": "fig2_scalar_zero_d1_ridge_candidate_20260916_v1",
+  "input_encoding": "scalar [0, o_1, ..., o_128]; ordinary unmasked zero token",
+  "initialization": "matched inherited 3D initialization, counter-init before affine projection folding",
+  "initialization_reference_input_dimension": 3,
+  "probe": {
+    "ridge_fraction": 0.01,
+    "bootstrap_replicates": 100,
+    "batch_size": 256,
+    "seed_namespace": "fig2_scalar_zero_d1_20260916",
+    "block_episodes": 8192,
+    "profiles_are_nested": true,
+    "publication_profile": "large",
+    "publication_selection": "larger preplanned probe adopted after comparing the completed profiles",
+    "profiles": {
+      "large": {
+        "episodes": 131072,
+        "validation_episodes": 8192,
+        "frozen_reference_profile": "large",
+        "original_design_role": "preplanned larger-probe robustness check"
+      },
+      "small": {
+        "episodes": 8192,
+        "validation_episodes": 2048,
+        "frozen_reference_profile": "primary",
+        "original_design_role": "original primary D.1-sized probe"
+      }
+    }
+  },
+  "models": {
+    "transformer": {
+      "d_model": 32,
+      "n_heads": 4,
+      "L": 129,
+      "d_hidden": 64,
+      "n_layers": 1,
+      "d_in": 1,
+      "d_out": 1
+    },
+    "mamba2": {
+      "d_model": 32,
+      "d_state": 16,
+      "n_layers": 1,
+      "expand": 2,
+      "headdim": 16,
+      "d_conv": 4,
+      "chunk_size": 64,
+      "d_in": 1,
+      "d_out": 1
+    }
+  },
+  "mamba_counter_alignment": {
+    "carrier": 32.0,
+    "count_pre": 24.0,
+    "state_pre": 24.0,
+    "gate_pre": 2.0,
+    "dominance": 1.0,
+    "dt": 0.01
+  },
+  "tasks": {
+    "uniform": {
+      "prior_variance": 1.0,
+      "observation_noise_variance": 1.0
+    },
+    "exponential": {
+      "prior_variance": 1.0,
+      "observation_noise_variance": 4.0,
+      "process_noise_variance": 0.2,
+      "retention": 0.8,
+      "gain": 0.2
+    }
+  }
+}

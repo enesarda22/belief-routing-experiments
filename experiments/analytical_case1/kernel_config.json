@@ -1,0 +1,21 @@
+{
+  "horizon": 4096,
+  "attention_ratio_label": "1",
+  "maximum_lag": 500,
+  "ssm": {
+    "residual_dim": 6,
+    "state_dim": 2,
+    "num_heads": 1,
+    "convolution_width": 1,
+    "initial_decay": 0.9
+  },
+  "probe": {
+    "regression": "kernel_only",
+    "episodes": 8192,
+    "validation_episodes": 2048,
+    "batch_size": 64,
+    "ridge_fraction": 0.01,
+    "bootstrap_replicates": 100,
+    "seed": 20260904
+  }
+}
