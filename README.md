@@ -1,9 +1,11 @@
-# Paper experiments
+# A Comparative Analysis of Attention versus State-Space Models for In-Context Learning
 
-Code, configurations, and plotting data for the paper. Run commands from this
-directory. Figure and numerical summaries use bundled data and need no GPU.
+Code, configurations, and results for reproducing the paper's experiments.
+Figures and numerical summaries use the included results and need no GPU.
 
 ## Setup
+
+Run all commands from the repository root.
 
 ```bash
 python -m venv .venv
@@ -12,17 +14,18 @@ pip install -e .
 ```
 
 Practical Case 1 used Python 3.13.7, PyTorch 2.11, and Apple MPS. The GPU
-experiments used PyTorch 2.6.0 and CUDA 12.4. Training can vary across hardware
-and library versions. Plotting requires LaTeX with `amsmath` and `times`, and
-Times New Roman or a compatible Times font.
+experiments used PyTorch 2.6.0 and CUDA 12.4. Plotting requires LaTeX with
+`amsmath` and `times`, and Times New Roman or a compatible Times font.
 
 ## Layout
 
-Each folder in `experiments/` contains a configuration, runner, plotting code,
-and compact data. `positional_routing/` and `content_routing/` each separate the
+Each experiment folder contains a configuration, runner, plotting code, and a
+`data/` folder with the results used to reproduce its figures and numerical
+summaries. `positional_routing/` and `content_routing/` each separate the
 `logistic/` main-text task from the `beta_bernoulli/` appendix task. Shared
 models, task utilities, and figure styling live in `src/belief_routing/`.
-Run outputs go to `outputs/`; plots go to `figures/`. Neither is bundled.
+Training saves new results under `outputs/`; plotting saves figures under
+`figures/`.
 
 ## Figures
 
@@ -45,12 +48,10 @@ Every plotting command accepts `--data PATH` and `--output PATH`.
 
 ## Numerical summaries and training
 
-With no input argument, `summarize` reads bundled data. The commands below
+With no input argument, `summarize` reads the included results. The commands below
 instead summarize newly generated outputs after training. Complete all listed
 training indices before selection; independent indices can run in parallel.
-Use one output directory throughout each reproduction, and a different
-directory for another reproduction. Pass the generated plot data to the
-plotting command with `--data PATH`.
+Pass the generated plot data to the plotting command with `--data PATH`.
 
 ### Kernel alignment — D.1.1
 
@@ -89,10 +90,10 @@ python experiments/positional_routing/logistic/run.py summarize --input outputs/
 
 ### Logistic content routing — D.1.4
 
-The bundled data contain final-update validation scores, selections and tests.
-`summarize` writes plot data. Train every index `N` in both grids before selection,
-using the same output directory throughout. Shared R=32 groups reuse mechanism
-runs. Selection and testing are create-only; `summarize` overwrites plot data.
+The included results contain final-update validation scores, selections and tests.
+`summarize` writes plot data. Train every index `N` in both grids before selection.
+Shared R=32 groups reuse mechanism runs.
+Selection and testing are create-only; `summarize` overwrites plot data.
 
 ```bash
 python experiments/content_routing/logistic/run.py grid --study mechanisms
