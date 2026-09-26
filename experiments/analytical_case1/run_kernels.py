@@ -624,7 +624,7 @@ def main() -> None:
         "--device", default="cuda" if torch.cuda.is_available() else "cpu"
     )
     summary = commands.add_parser("summarize", help="print the paper kernel statistics")
-    summary.add_argument("--data", type=Path, default=HERE / "data" / "kernel_data.npz")
+    summary.add_argument("--input", type=Path, default=HERE / "data" / "kernel_data.npz")
     args = parser.parse_args()
 
     if args.command == "list":
@@ -641,7 +641,7 @@ def main() -> None:
     elif args.command == "select":
         select(args.attention_output, args.output)
     elif args.command == "summarize":
-        print(json.dumps(summarize(args.data), indent=2))
+        print(json.dumps(summarize(args.input), indent=2))
     else:
         probe(args.attention_output, args.output, torch.device(args.device))
 

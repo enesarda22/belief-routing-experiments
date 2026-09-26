@@ -551,28 +551,24 @@ def main() -> None:
     train = commands.add_parser("train", help="train all cells, or selected cell indices")
     train.add_argument("--cell", type=int, action="append", help="repeat to select cells")
     train.add_argument("--device", default=None, help="cuda, mps, or cpu")
-    train.add_argument("--output", type=Path, default=ROOT / "outputs" / "kernel_alignment")
+    train.add_argument("--output", type=Path, default=ROOT / "outputs" / "practical_case1")
     train.add_argument("--steps", type=int, default=STEPS)
     train.add_argument("--overwrite", action="store_true")
 
     probe = commands.add_parser("probe", help="fit fixed-model terminal kernels on independent banks")
     probe.add_argument("--cell", type=int, action="append")
     probe.add_argument("--device", default=None)
-    probe.add_argument("--input", type=Path, default=ROOT / "outputs" / "kernel_alignment")
+    probe.add_argument("--input", type=Path, default=ROOT / "outputs" / "practical_case1")
     probe.add_argument("--overwrite", action="store_true")
     probe.add_argument("--steps", type=int, default=STEPS)
 
     summary = commands.add_parser("summarize", help="print the paper statistics from saved data")
-    summary.add_argument("--data", type=Path, default=HERE / "data" / "plot_data.npz")
-    summary.add_argument("--budget-data", type=Path, default=HERE / "data" / "training_budget.npz")
+    summary.add_argument("--input", type=Path, default=HERE / "data" / "plot_data.npz")
+    summary.add_argument("--budget-input", type=Path, default=HERE / "data" / "training_budget.npz")
 
     combine = commands.add_parser("consolidate", help="make one file accepted by plot.py")
-    combine.add_argument("--input", type=Path, default=ROOT / "outputs" / "kernel_alignment")
-    combine.add_argument(
-        "--output",
-        type=Path,
-        default=ROOT / "outputs" / "kernel_alignment" / "plot_data.npz",
-    )
+    combine.add_argument("--input", type=Path, default=ROOT / "outputs" / "practical_case1")
+    combine.add_argument("--output", type=Path, help="default: INPUT/plot_data.npz, suffixed for non-default --steps")
 
     combine.add_argument("--steps", type=int, default=STEPS)
     args = parser.parse_args()
@@ -603,12 +599,13 @@ def main() -> None:
             condition, seed = cells[index]
             probe_cell(condition, seed, choose_device(args.device), args.input, args.overwrite, args.steps)
     elif args.command == "summarize":
-        result = summarize(args.data)
+        result = summarize(args.input)
         budget = CONFIG["training_budget"]
-        result["training_budget"] = dict(steps=budget["steps"], paired_seeds=budget["paired_seeds"], **summarize(args.budget_data))
+        result["training_budget"] = dict(steps=budget["steps"], paired_seeds=budget["paired_seeds"], **summarize(args.budget_input))
         print(json.dumps(result, indent=2))
     else:
-        consolidate(args.input, args.output, args.steps)
+        suffix = "" if args.steps == STEPS else f"__steps{args.steps}"
+        consolidate(args.input, args.output or args.input / f"plot_data{suffix}.npz", args.steps)
 
 
 if __name__ == "__main__":

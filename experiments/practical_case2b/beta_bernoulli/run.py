@@ -723,7 +723,7 @@ def summarize(directory, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("grid", "train", "select", "test", "summarize"))
+    parser.add_argument("action", choices=("list", "train", "select", "test", "summarize"))
     parser.add_argument("--study", choices=STUDIES, default="transformer_mechanisms")
     parser.add_argument("--index", type=int, default=0)
     parser.add_argument("--output", type=pathlib.Path, default=REPO / "outputs/practical_case2b/beta_bernoulli")
@@ -731,7 +731,7 @@ def main():
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
     torch.set_num_threads(1)
-    if args.action == "grid":
+    if args.action == "list":
         cells = experiment_grid(args.study, load_config())
         print(json.dumps(dict(study=args.study, groups=len(cells), jobs=cells), indent=2))
     elif args.action == "train":

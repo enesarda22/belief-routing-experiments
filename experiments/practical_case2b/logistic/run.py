@@ -410,14 +410,14 @@ def summarize(directory, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("grid", "train", "select", "test", "summarize"))
+    parser.add_argument("action", choices=("list", "train", "select", "test", "summarize"))
     parser.add_argument("--study", choices=("mechanisms", "scaling"), default="mechanisms")
     parser.add_argument("--index", type=int, default=0)
     parser.add_argument("--output", type=Path, default=ROOT / "outputs/practical_case2b/logistic")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--input", type=Path, default=HERE / "data", help="Bundled or reproduced data for summarize")
     args = parser.parse_args()
-    if args.action == "grid":
+    if args.action == "list":
         jobs = grid(args.study, load_config())
         print(json.dumps(dict(study=args.study, groups=len(jobs), jobs=jobs), indent=2))
     elif args.action == "train":

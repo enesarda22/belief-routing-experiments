@@ -16,13 +16,13 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location(
-    "kernel_alignment_runner", ROOT / "experiments" / "kernel_alignment" / "run.py"
+    "kernel_alignment_runner", ROOT / "experiments" / "practical_case1" / "run.py"
 )
 run = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = run
 spec.loader.exec_module(run)
 plot_spec = importlib.util.spec_from_file_location(
-    "kernel_alignment_plot", ROOT / "experiments" / "kernel_alignment" / "plot.py"
+    "kernel_alignment_plot", ROOT / "experiments" / "practical_case1" / "plot.py"
 )
 plot = importlib.util.module_from_spec(plot_spec)
 sys.modules[plot_spec.name] = plot
