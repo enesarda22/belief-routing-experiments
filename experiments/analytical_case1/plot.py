@@ -12,14 +12,14 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from tpomdp.plotting import CONTEXT_HORIZON_COLORS
+from belief_routing.plotting import CONTEXT_HORIZON_COLORS
 
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_DATA = HERE / "data" / "plot_data.json"
 DEFAULT_OUTPUT = HERE.parents[1] / "figures" / "analytical_case1_lstar.pdf"
 
-# Preserve the installed figure's horizon colors and redundant markers.
+# Horizon colors and redundant markers.
 HORIZON_STYLE = {
     512: (CONTEXT_HORIZON_COLORS[512], "o"),
     1024: (CONTEXT_HORIZON_COLORS[1024], "s"),
@@ -37,18 +37,20 @@ def style() -> None:
             "font.family": "serif",
             "font.serif": ["Times New Roman", "Times", "DejaVu Serif"],
             "mathtext.fontset": "stix",
-            "font.size": 9,
-            "axes.labelsize": 9,
-            "axes.titlesize": 9,
-            "legend.fontsize": 7.5,
-            "xtick.labelsize": 7.5,
-            "ytick.labelsize": 7.5,
-            "lines.linewidth": 1.3,
+            "font.size": 8,
+            "axes.labelsize": 8,
+            "axes.titlesize": 8,
+            "legend.fontsize": 6.5,
+            "xtick.labelsize": 7,
+            "ytick.labelsize": 7,
+            "lines.linewidth": 1.1,
             "axes.grid": True,
             "grid.alpha": 0.25,
             "grid.linewidth": 0.4,
             "axes.axisbelow": True,
-            "axes.linewidth": 0.8,
+            "axes.linewidth": 0.6,
+            "xtick.major.width": 0.5,
+            "ytick.major.width": 0.5,
             "pdf.fonttype": 42,
             "ps.fonttype": 42,
             "savefig.dpi": 400,
@@ -65,8 +67,10 @@ def main() -> None:
     data = json.loads(args.data.read_text())
 
     style()
-    figure, axis = plt.subplots(figsize=(3.3, 2.20))
-    for horizon in data["config"]["horizons"]:
+    width, height = 205.92, 97.6  # final printed points
+    figure = plt.figure(figsize=(width / 72, height / 72))
+    axis = figure.add_axes([26 / width, 24 / height, (width - 32) / width, (height - 28) / height])
+    for horizon in data["horizons"]:
         if horizon not in HORIZON_STYLE:
             raise ValueError(f"No plotting style is defined for T={horizon}")
         color, marker = HORIZON_STYLE[horizon]
@@ -79,7 +83,7 @@ def main() -> None:
             y,
             color=color,
             marker=marker,
-            markersize=3.6,
+            markersize=3.2,
             markeredgewidth=0.55,
             label=rf"$T={horizon}$",
         )
@@ -89,7 +93,7 @@ def main() -> None:
     axis.set_xticklabels([r"$1/4$", r"$1/2$", r"$1$", r"$2$", r"$4$"])
     axis.set_xlabel(r"Context ratio $L/L^\star(T)$", labelpad=2)
     axis.set_ylabel(r"$\mathrm{Reg}_T/\sqrt{T}$", labelpad=2)
-    axis.set_box_aspect(0.72)
+    axis.set_yticks([10, 12, 14, 16, 18, 20, 22])
     axis.grid(True, which="major")
 
     handles, labels = axis.get_legend_handles_labels()
@@ -102,7 +106,7 @@ def main() -> None:
         frameon=True,
         framealpha=0.92,
         bbox_to_anchor=(0.5, 0.985),
-        fontsize=7.5,
+        fontsize=6.5,
         borderpad=0.22,
         handlelength=1.45,
         handletextpad=0.3,
@@ -110,7 +114,6 @@ def main() -> None:
         labelspacing=0.25,
         borderaxespad=0.15,
     )
-    figure.subplots_adjust(left=0.17, right=0.985, bottom=0.20, top=0.985)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(args.output)
     figure.savefig(args.output.with_suffix(".png"))

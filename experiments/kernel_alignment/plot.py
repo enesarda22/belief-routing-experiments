@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
 
-from tpomdp.plotting import (
+from belief_routing.plotting import (
     BAYES_COLOR,
     MAMBA2_COLOR,
     COUNTER_INIT_COLOR,
@@ -27,7 +27,7 @@ from tpomdp.plotting import (
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-BOOTSTRAP_SEED = 20260808
+BOOTSTRAP_SEED = json.loads((HERE / "config.json").read_text())["bootstrap_seed"]
 
 
 def style() -> None:
@@ -67,9 +67,9 @@ def plot_limits(data):
     limits = {}
     for task in ("uniform", "exponential"):
         stop = 128 if task == "uniform" else 41
-        lo, hi = (.0043, .0128) if task == "uniform" else (-.005, .185)
         elo, ehi = (3e-5, .006) if task == "uniform" else (7e-5, .2)
         bayes = data[f"{task}_bayes"][1:stop]
+        lo, hi = (float(bayes.min()) * .55, float(bayes.max()) * 1.65) if task == "uniform" else (-.003, float(bayes.max()) * 1.1)
         for family in ("transformer", "mamba2", "counter_aligned"):
             values = data[f"{task}_{family}"][:, 1:stop]
             low, high = interval(values)
@@ -97,16 +97,9 @@ def render(data_path: Path, output: Path) -> None:
     for task in ("uniform", "exponential"):
         for family in ("transformer", "mamba2", "counter_aligned"):
             values = data[f"{task}_{family}"]
-            if values.shape != (10, 128) or not np.isfinite(values).all():
-                raise ValueError("figure requires ten complete finite seed curves for every condition")
-    metadata_path = data_path.with_suffix(".metadata.json")
-    if not metadata_path.exists():
-        metadata_path = data_path.with_name("metadata.json")
-    metadata = json.loads(metadata_path.read_text()) if metadata_path.exists() else {}
-    profile = str(data["probe_profile"].item()) if "probe_profile" in data else None
-    if metadata.get("probe_profile") != profile:
-        metadata = {}
-    axis_limits = metadata.get("axis_limits", plot_limits(data))
+            if values.shape != (20, 128) or not np.isfinite(values).all():
+                raise ValueError("figure requires twenty complete finite seed curves for every condition")
+    axis_limits = plot_limits(data)
     style()
     dotted = (0, (1, 1.2))
     dashed = (0, (5, 2))
@@ -117,21 +110,17 @@ def render(data_path: Path, output: Path) -> None:
             "uniform",
             "Uniform Bayes",
             np.arange(1, 128),
-            (4.3e-3, 1.28e-2),
-            (3e-5, 6e-3),
             [1, 32, 64, 96, 127],
         ),
         (
             "exponential",
             "Exponential Bayes",
             np.arange(1, 41),
-            (-5e-3, 1.85e-1),
-            (7e-5, 2e-1),
             [1, 10, 20, 30, 40],
         ),
     ]
 
-    for column, (task, title, lag, value_limits, error_limits, ticks) in enumerate(panels):
+    for column, (task, title, lag, ticks) in enumerate(panels):
         value_limits, error_limits = axis_limits[task]
         stop = len(lag) + 1
         bayes = data[f"{task}_bayes"][1:stop]

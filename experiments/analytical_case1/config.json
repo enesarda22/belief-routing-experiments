@@ -16,8 +16,8 @@
     "noise_variance": 1.0
   },
   "model": {
-    "residual_dim": 6,
-    "head_dim": 2,
+    "d_model": 6,
+    "headdim": 2,
     "num_heads": 1,
     "use_position_bias": false
   },
@@ -29,6 +29,8 @@
     "learning_rate": 0.001,
     "gradient_clip": 5.0,
     "evaluation_episodes": 1024,
-    "evaluation_tokens_per_batch": 131072
+    "evaluation_tokens_per_batch": 131072,
+    "data_seed_offset": 10000,
+    "evaluation_seeds": {"512": 20512, "1024": 21024, "2048": 22048, "4096": 24096}
   }
 }

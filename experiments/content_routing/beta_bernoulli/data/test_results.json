@@ -1,0 +1,1132 @@
+[
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      8,
+      16
+    ],
+    "score": 0.056657421868653746
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      8,
+      24
+    ],
+    "score": 0.06674749733445917
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      8,
+      32
+    ],
+    "score": 0.07288662328559303
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      8,
+      40
+    ],
+    "score": 0.07712703902963014
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      8,
+      63
+    ],
+    "score": 0.08283958621657739
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      8,
+      64
+    ],
+    "score": 0.08294323951343541
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      8,
+      256
+    ],
+    "score": 0.0860911629092902
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      10,
+      16
+    ],
+    "score": 0.05647861926381759
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      10,
+      24
+    ],
+    "score": 0.06669251606730531
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      10,
+      32
+    ],
+    "score": 0.07314281546080303
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      10,
+      40
+    ],
+    "score": 0.07697557649993925
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      10,
+      63
+    ],
+    "score": 0.08320906922731497
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      10,
+      64
+    ],
+    "score": 0.08334513227269313
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      10,
+      256
+    ],
+    "score": 0.0861598468280319
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      12,
+      16
+    ],
+    "score": 0.05631103297804718
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      12,
+      24
+    ],
+    "score": 0.06635959701295013
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      12,
+      32
+    ],
+    "score": 0.07337426168478445
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      12,
+      40
+    ],
+    "score": 0.07737823103619224
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      12,
+      63
+    ],
+    "score": 0.08313066196796182
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      12,
+      64
+    ],
+    "score": 0.0832279342223381
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      12,
+      256
+    ],
+    "score": 0.08637665679409134
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      16,
+      16
+    ],
+    "score": 0.056169266365894366
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      16,
+      24
+    ],
+    "score": 0.06665948628257956
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      16,
+      32
+    ],
+    "score": 0.07708014377609673
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      16,
+      40
+    ],
+    "score": 0.09024224005683235
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      16,
+      63
+    ],
+    "score": 0.10896606808876375
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      16,
+      64
+    ],
+    "score": 0.10919747200938168
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "linear",
+      16,
+      256
+    ],
+    "score": 0.12181306198057906
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      8,
+      16
+    ],
+    "score": 0.0584237126969297
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      8,
+      24
+    ],
+    "score": 0.06839206851035884
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      8,
+      32
+    ],
+    "score": 0.07432368344928708
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      8,
+      40
+    ],
+    "score": 0.07823896160830646
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      8,
+      63
+    ],
+    "score": 0.08363441228997981
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      8,
+      64
+    ],
+    "score": 0.08375434684428495
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      8,
+      256
+    ],
+    "score": 0.08629697259457314
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      10,
+      16
+    ],
+    "score": 0.06733994120175013
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      10,
+      24
+    ],
+    "score": 0.2217507337977339
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      10,
+      32
+    ],
+    "score": 0.4106461239380289
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      10,
+      40
+    ],
+    "score": 0.5644438041227668
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      10,
+      63
+    ],
+    "score": 0.8063471270411051
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      10,
+      64
+    ],
+    "score": 0.8103871399718326
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      10,
+      256
+    ],
+    "score": 0.9597016181697599
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      12,
+      16
+    ],
+    "score": 0.0773582075528284
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      12,
+      24
+    ],
+    "score": 0.2407112768723585
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      12,
+      32
+    ],
+    "score": 0.41460925756738853
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      12,
+      40
+    ],
+    "score": 0.5915081635780481
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      12,
+      63
+    ],
+    "score": 0.823546200483726
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      12,
+      64
+    ],
+    "score": 0.8272298384092459
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      12,
+      256
+    ],
+    "score": 0.9647504554042875
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      16,
+      16
+    ],
+    "score": 0.058289726318854984
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      16,
+      24
+    ],
+    "score": 0.2343434465963009
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      16,
+      32
+    ],
+    "score": 0.43370606254094746
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      16,
+      40
+    ],
+    "score": 0.5991567243721616
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      16,
+      63
+    ],
+    "score": 0.8224382906932459
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      16,
+      64
+    ],
+    "score": 0.8284369229023649
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "transformer",
+      "softmax",
+      16,
+      256
+    ],
+    "score": 0.9681023045796137
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "ablated",
+      128,
+      1
+    ],
+    "score": 0.09115060694994181
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "ablated",
+      128,
+      4
+    ],
+    "score": 0.08741222368483081
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "ablated",
+      128,
+      8
+    ],
+    "score": 0.08582373055677017
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "ablated",
+      128,
+      16
+    ],
+    "score": 0.0983776377510649
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "ablated",
+      256,
+      1
+    ],
+    "score": 0.08909732286007988
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "ablated",
+      256,
+      4
+    ],
+    "score": 0.08896285775884616
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "ablated",
+      256,
+      8
+    ],
+    "score": 0.08341440828363522
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "ablated",
+      256,
+      16
+    ],
+    "score": 0.08875522456528118
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "ablated",
+      384,
+      1
+    ],
+    "score": 0.08343872777525418
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "ablated",
+      384,
+      4
+    ],
+    "score": 0.08342247482404597
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "ablated",
+      384,
+      8
+    ],
+    "score": 0.0872448057491243
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "ablated",
+      384,
+      16
+    ],
+    "score": 0.08578630874925297
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "ablated",
+      512,
+      1
+    ],
+    "score": 0.2714323907495705
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "ablated",
+      512,
+      4
+    ],
+    "score": 0.08474585801067269
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "ablated",
+      512,
+      8
+    ],
+    "score": 0.1227488311859779
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "ablated",
+      512,
+      16
+    ],
+    "score": 0.09758057749952365
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "ablated",
+      1024,
+      1
+    ],
+    "score": 0.3604429375683622
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "ablated",
+      1024,
+      4
+    ],
+    "score": 0.49478268410476955
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "ablated",
+      1024,
+      8
+    ],
+    "score": 0.48444510601505875
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "ablated",
+      1024,
+      16
+    ],
+    "score": 0.13473270220112155
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "ablated",
+      2048,
+      1
+    ],
+    "score": 0.6103993249596337
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "ablated",
+      2048,
+      4
+    ],
+    "score": 0.584955471354506
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "ablated",
+      2048,
+      8
+    ],
+    "score": 0.5827031107709738
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "ablated",
+      2048,
+      16
+    ],
+    "score": 0.6145617612697623
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "full",
+      128,
+      1
+    ],
+    "score": 0.13655901235670775
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "full",
+      128,
+      4
+    ],
+    "score": 0.08698233958481671
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "full",
+      128,
+      8
+    ],
+    "score": 0.08578253866331886
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "full",
+      128,
+      16
+    ],
+    "score": 0.0929310160101674
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "full",
+      256,
+      1
+    ],
+    "score": 0.08872644734078261
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "full",
+      256,
+      4
+    ],
+    "score": 0.08682374248583302
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "full",
+      256,
+      8
+    ],
+    "score": 0.08818135248154857
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "full",
+      256,
+      16
+    ],
+    "score": 0.08872317340623093
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "full",
+      384,
+      1
+    ],
+    "score": 0.8621657954259841
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "full",
+      384,
+      4
+    ],
+    "score": 0.4433105156647793
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "full",
+      384,
+      8
+    ],
+    "score": 0.09075690241659407
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "full",
+      384,
+      16
+    ],
+    "score": 0.09750068043094084
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "full",
+      512,
+      1
+    ],
+    "score": 0.8785943174808926
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "full",
+      512,
+      4
+    ],
+    "score": 0.9071713107673547
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "full",
+      512,
+      8
+    ],
+    "score": 0.325178958647404
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "full",
+      512,
+      16
+    ],
+    "score": 0.08829808751696988
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "full",
+      1024,
+      1
+    ],
+    "score": 0.9541382263829545
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "full",
+      1024,
+      4
+    ],
+    "score": 0.9582493826359479
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "full",
+      1024,
+      8
+    ],
+    "score": 0.963179596470385
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "full",
+      1024,
+      16
+    ],
+    "score": 0.9503864607457504
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "full",
+      2048,
+      1
+    ],
+    "score": 0.97483212926988
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "full",
+      2048,
+      4
+    ],
+    "score": 0.9725270962115209
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "full",
+      2048,
+      8
+    ],
+    "score": 0.9667428581414231
+  },
+  {
+    "study": "mechanisms",
+    "key": [
+      "mamba2",
+      "full",
+      2048,
+      16
+    ],
+    "score": 0.9637588737064857
+  },
+  {
+    "study": "scaling",
+    "key": [
+      "transformer",
+      8,
+      10
+    ],
+    "score": 0.9365255531811967
+  },
+  {
+    "study": "scaling",
+    "key": [
+      "transformer",
+      16,
+      8
+    ],
+    "score": 0.8189404172461732
+  },
+  {
+    "study": "scaling",
+    "key": [
+      "transformer",
+      32,
+      10
+    ],
+    "score": 0.9597016181697599
+  },
+  {
+    "study": "scaling",
+    "key": [
+      "transformer",
+      64,
+      12
+    ],
+    "score": 0.9507399827493328
+  },
+  {
+    "study": "scaling",
+    "key": [
+      "transformer",
+      128,
+      16
+    ],
+    "score": 0.9593642438342735
+  },
+  {
+    "study": "scaling",
+    "key": [
+      "mamba2",
+      8,
+      64
+    ],
+    "score": 0.8491038178900193
+  },
+  {
+    "study": "scaling",
+    "key": [
+      "mamba2",
+      16,
+      128
+    ],
+    "score": 0.8118864085620787
+  },
+  {
+    "study": "scaling",
+    "key": [
+      "mamba2",
+      32,
+      512
+    ],
+    "score": 0.9296087712573049
+  },
+  {
+    "study": "scaling",
+    "key": [
+      "mamba2",
+      64,
+      2048
+    ],
+    "score": 0.9300359829080221
+  },
+  {
+    "study": "scaling",
+    "key": [
+      "mamba2",
+      128,
+      8192
+    ],
+    "score": 0.9709377128002556
+  }
+]

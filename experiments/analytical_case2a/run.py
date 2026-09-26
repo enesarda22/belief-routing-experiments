@@ -10,8 +10,8 @@ from pathlib import Path
 
 import torch
 
-from tpomdp.models.analytical import Attention, SSM, SSMLayerSpec
-from tpomdp.worlds import Case2aWorld
+from belief_routing.models.analytical import Attention, SSM, SSMLayerSpec
+from belief_routing.worlds import Case2aWorld
 
 
 HERE = Path(__file__).resolve().parent
@@ -51,7 +51,7 @@ def build_model(cell: dict, device: str) -> torch.nn.Module:
     torch.manual_seed(cell["seed"])
     common = dict(
         input_dim=2 * CONFIG["world"]["dimension"] + 1,
-        residual_dim=CONFIG["residual_dim"], num_heads=CONFIG["num_heads"],
+        residual_dim=CONFIG["d_model"], num_heads=CONFIG["num_heads"],
     )
     width = cell["Hd"] // CONFIG["num_heads"]
     if cell["model"] == "attention":
@@ -67,7 +67,6 @@ def build_model(cell: dict, device: str) -> torch.nn.Module:
                 initial_decay=CONFIG["initial_decay"],
             ),) * cell["depth"],
         )
-    # Neutral, task-independent starts: no lag-specific bias or convolution tap.
     # Initial output scaling compensates partly for raw attention sums.
     with torch.no_grad():
         for module in model.modules():
@@ -132,17 +131,19 @@ def make_optimizer(model: torch.nn.Module, learning_rate: float):
     )
 
 
-def train(index: int, device: str, output: Path, steps: int | None = None) -> dict:
+def train(index: int, device: str, output: Path) -> dict:
     cell = cells()[index]
-    run_dir = output / f"run_{index:03d}"
+    run_dir = output / f"run_{index:04d}"
     if (run_dir / "result.json").exists():
-        raise FileExistsError(f"Already finished: {run_dir}; use a fresh output directory")
+        raise FileExistsError(f"Already finished: {run_dir}; use a different output directory")
     run_dir.mkdir(parents=True, exist_ok=True)
     model, world = build_model(cell, device), make_world(device)
     bank = validation_bank(world, device)
-    generator = torch.Generator(device=device).manual_seed(2402000 + cell["seed"])
     cfg = CONFIG["training"]
-    total_steps = steps or cfg["steps"]
+    generator = torch.Generator(device=device).manual_seed(
+        cfg["data_seed_offset"] + cell["seed"]
+    )
+    total_steps = cfg["steps"]
     optimizer = make_optimizer(model, cell["learning_rate"])
     checkpoints = sorted(set(
         [s for s in CONFIG["checkpoints"] if s <= total_steps] + [total_steps]
@@ -197,20 +198,16 @@ def train(index: int, device: str, output: Path, steps: int | None = None) -> di
     return result
 
 
-def summarize(output: Path) -> dict:
+def collect(output: Path) -> dict:
     runs = [json.loads(path.read_text()) for path in sorted(output.glob("run_*/result.json"))]
     expected = cells()
     seen = [r["index"] for r in runs]
     if len(set(seen)) != len(seen):
         raise ValueError("Duplicate run indices")
     for run in runs:
-        if run["cell"] != expected[run["index"]]:
+        index = run["index"]
+        if not 0 <= index < len(expected) or run["cell"] != expected[index] or run["config"] != CONFIG:
             raise ValueError("Result does not match this configuration")
-        for key in ("world", "training", "validation", "checkpoints", "seeds",
-                    "learning_rates", "residual_dim", "num_heads", "initialization",
-                    "initial_decay"):
-            if run["config"][key] != CONFIG[key]:
-                raise ValueError(f"Result has a different {key}")
         if run["steps_requested"] != CONFIG["training"]["steps"]:
             raise ValueError("Results must use the configured training duration")
     selected = []
@@ -230,8 +227,9 @@ def summarize(output: Path) -> dict:
                 index=winner[0]["index"], seed=winner[0]["cell"]["seed"],
                 learning_rate=winner[0]["cell"]["learning_rate"], **winner[1],
             ),
-            terminal=[dict(index=r["index"], **r["terminal"]) for r in group if r["terminal"]],
-            failures=[dict(index=r["index"], status=r["status"], step=r["failure_step"])
+            solved=sum(r["best"]["score"] >= 0.8 for r in eligible),
+            failures=[dict(index=r["index"], learning_rate=r["cell"]["learning_rate"],
+                           status=r["status"], step=r["failure_step"])
                       for r in group if r["status"] != "complete"],
         ))
     summary = dict(
@@ -257,7 +255,42 @@ def plot_data(selected: list[dict]) -> dict:
                       for width in CONFIG["Hd"]]
             grids.append(dict(model=model, depth=depth, Hd=CONFIG["Hd"],
                               reach=reaches, values=values))
-    return dict(world=CONFIG["world"], grids=grids)
+    short_convolution = [dict(Hd=r["Hd"], solved=r["solved"], attempts=r["results"])
+                         for r in selected if r["model"] == "ssm" and r["depth"] == 2
+                         and r["reach"] == 3 and r["Hd"] >= 2]
+    failed_rates = {}
+    for resource in selected:
+        for failure in resource["failures"]:
+            rate = str(failure["learning_rate"])
+            failed_rates[rate] = failed_rates.get(rate, 0) + 1
+    return dict(world=CONFIG["world"], grids=grids,
+                attempts=sum(r["results"] for r in selected),
+                numerical_divergences_by_rate=failed_rates,
+                short_convolution_solve_counts=short_convolution)
+
+
+def summarize(path: Path) -> dict:
+    data = json.loads(path.read_text())
+    ranges = {}
+    for grid in data["grids"]:
+        model, depth = grid["model"], grid["depth"]
+        if (model, depth) == ("attention", 2):
+            widths, reaches = [h for h in grid["Hd"] if h >= 2], [64, 96]
+            name = "two_layer_attention_Hd_at_least_2_L64_96"
+        elif (model, depth) == ("ssm", 1):
+            widths, reaches = grid["Hd"], [r for r in grid["reach"] if r >= 5]
+            name = "one_layer_ssm_convolution_at_least_5"
+        elif (model, depth) == ("ssm", 2):
+            widths, reaches = [h for h in grid["Hd"] if h >= 2], [3]
+            name = "two_layer_ssm_Hd_at_least_2_convolution_3"
+        else:
+            continue
+        values = [grid["values"][grid["Hd"].index(h)][grid["reach"].index(r)]
+                  for h in widths for r in reaches]
+        ranges[name] = [min(values), max(values)]
+    return dict(score_ranges=ranges, attempts=data["attempts"],
+                numerical_divergences_by_rate=data["numerical_divergences_by_rate"],
+                short_convolution_solve_counts=data["short_convolution_solve_counts"])
 
 
 def main() -> None:
@@ -266,6 +299,8 @@ def main() -> None:
     parser.add_argument("--index", type=int)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--input", type=Path, default=HERE / "data" / "plot_data.json",
+                        help="plot data, or a directory of completed results")
     args = parser.parse_args()
     torch.set_num_threads(1)
     torch.backends.cudnn.benchmark = False
@@ -275,7 +310,12 @@ def main() -> None:
     if args.command == "list":
         print(json.dumps([dict(index=i, **cell) for i, cell in enumerate(cells())], indent=2))
     elif args.command == "summarize":
-        print(json.dumps(summarize(args.output), indent=2))
+        if args.input.is_dir():
+            collected = collect(args.input)
+            if collected["missing"]:
+                raise RuntimeError(f"missing {len(collected['missing'])} runs")
+            args.input = args.input / "plot_data.json"
+        print(json.dumps(summarize(args.input), indent=2))
     else:
         if args.index is None or not 0 <= args.index < len(cells()):
             parser.error("train requires a valid --index from list")

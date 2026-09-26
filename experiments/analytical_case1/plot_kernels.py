@@ -13,7 +13,7 @@ import numpy as np
 from matplotlib.colors import to_rgb
 from matplotlib.lines import Line2D
 
-from tpomdp.plotting import (
+from belief_routing.plotting import (
     BAYES_COLOR,
     KERNEL_COLOR,
     KERNEL_SECOND_COLOR,
@@ -40,12 +40,12 @@ def style() -> None:
             "font.family": "serif",
             "font.serif": ["Computer Modern Roman"],
             "mathtext.fontset": "stix",
-            "font.size": 9,
-            "axes.labelsize": 9,
-            "axes.titlesize": 9,
-            "legend.fontsize": 7.2,
-            "xtick.labelsize": 7.5,
-            "ytick.labelsize": 7.5,
+            "font.size": 9.5,
+            "axes.labelsize": 9.5,
+            "axes.titlesize": 9.5,
+            "legend.fontsize": 8,
+            "xtick.labelsize": 8,
+            "ytick.labelsize": 8,
             "lines.linewidth": 1.25,
             "axes.grid": True,
             "grid.alpha": 0.25,
@@ -152,13 +152,15 @@ def render(data_path: Path, output: Path) -> None:
     )
 
     axes[0].set_ylabel(r"$\kappa_{u,i}$", labelpad=2)
+    axes[0].set_yticks([0.0, 0.005])
+    axes[1].set_yticks([0.0, 0.005, 0.010])
     axes[0].text(
         -0.16, 1.04, "(a)", transform=axes[0].transAxes,
-        fontsize=9, fontweight="bold", va="bottom"
+        fontsize=9.5, fontweight="bold", va="bottom"
     )
     axes[1].text(
         -0.16, 1.04, "(b)", transform=axes[1].transAxes,
-        fontsize=9, fontweight="bold", va="bottom"
+        fontsize=9.5, fontweight="bold", va="bottom"
     )
 
     legend = [

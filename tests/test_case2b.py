@@ -4,7 +4,7 @@ import unittest
 
 import torch
 
-from tpomdp.worlds import Case2bWorld
+from belief_routing.worlds import Case2bWorld
 
 
 class Case2bTests(unittest.TestCase):

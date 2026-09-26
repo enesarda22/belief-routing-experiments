@@ -1,0 +1,1416 @@
+{
+  "mechanisms": [
+    {
+      "key": [
+        "transformer",
+        "linear",
+        8,
+        16
+      ],
+      "validation": 0.046526389591052375,
+      "seed": 926091212,
+      "rate": 0.001,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        8,
+        24
+      ],
+      "validation": 0.05643394020499681,
+      "seed": 926091213,
+      "rate": 0.001,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        8,
+        32
+      ],
+      "validation": 0.06351378536539398,
+      "seed": 926091213,
+      "rate": 0.001,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        8,
+        40
+      ],
+      "validation": 0.06760943032084754,
+      "seed": 926091211,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        8,
+        63
+      ],
+      "validation": 0.07443156969322007,
+      "seed": 926091213,
+      "rate": 0.0005,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        8,
+        64
+      ],
+      "validation": 0.07459936931253852,
+      "seed": 926091213,
+      "rate": 0.0005,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        8,
+        256
+      ],
+      "validation": 0.07832385478855175,
+      "seed": 926091213,
+      "rate": 0.001,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        10,
+        16
+      ],
+      "validation": 0.04653688215783991,
+      "seed": 926091213,
+      "rate": 0.001,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        10,
+        24
+      ],
+      "validation": 0.056270288223282394,
+      "seed": 926091213,
+      "rate": 0.001,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        10,
+        32
+      ],
+      "validation": 0.06361228472350378,
+      "seed": 926091213,
+      "rate": 0.001,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        10,
+        40
+      ],
+      "validation": 0.06758647374317706,
+      "seed": 926091213,
+      "rate": 0.0005,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        10,
+        63
+      ],
+      "validation": 0.07458147079090771,
+      "seed": 926091213,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        10,
+        64
+      ],
+      "validation": 0.0747872525429788,
+      "seed": 926091213,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        10,
+        256
+      ],
+      "validation": 0.07831714191551675,
+      "seed": 926091213,
+      "rate": 0.001,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        12,
+        16
+      ],
+      "validation": 0.046458281880346286,
+      "seed": 926091213,
+      "rate": 0.0005,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        12,
+        24
+      ],
+      "validation": 0.05596535478847342,
+      "seed": 926091213,
+      "rate": 0.0003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        12,
+        32
+      ],
+      "validation": 0.06372843530114458,
+      "seed": 926091213,
+      "rate": 0.001,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        12,
+        40
+      ],
+      "validation": 0.06768668350387275,
+      "seed": 926091213,
+      "rate": 0.001,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        12,
+        63
+      ],
+      "validation": 0.07477091309465067,
+      "seed": 926091213,
+      "rate": 0.0005,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        12,
+        64
+      ],
+      "validation": 0.07493593390949549,
+      "seed": 926091213,
+      "rate": 0.0005,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        12,
+        256
+      ],
+      "validation": 0.07857286783321626,
+      "seed": 926091213,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        16,
+        16
+      ],
+      "validation": 0.04620705421117299,
+      "seed": 926091213,
+      "rate": 0.001,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        16,
+        24
+      ],
+      "validation": 0.05593957498961788,
+      "seed": 926091211,
+      "rate": 0.01,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        16,
+        32
+      ],
+      "validation": 0.06953906456871495,
+      "seed": 926091211,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        16,
+        40
+      ],
+      "validation": 0.08128322245545838,
+      "seed": 926091211,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        16,
+        63
+      ],
+      "validation": 0.10127837546173113,
+      "seed": 926091211,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        16,
+        64
+      ],
+      "validation": 0.10222253803979775,
+      "seed": 926091211,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "linear",
+        16,
+        256
+      ],
+      "validation": 0.11856781348337131,
+      "seed": 926091211,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        8,
+        16
+      ],
+      "validation": 0.0477430163508058,
+      "seed": 926091213,
+      "rate": 0.001,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        8,
+        24
+      ],
+      "validation": 0.05839823336519345,
+      "seed": 926091212,
+      "rate": 0.01,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        8,
+        32
+      ],
+      "validation": 0.06471934436325588,
+      "seed": 926091213,
+      "rate": 0.001,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        8,
+        40
+      ],
+      "validation": 0.06842721672233554,
+      "seed": 926091213,
+      "rate": 0.0005,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        8,
+        63
+      ],
+      "validation": 0.07515467271490073,
+      "seed": 926091213,
+      "rate": 0.0003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        8,
+        64
+      ],
+      "validation": 0.07518678802119783,
+      "seed": 926091213,
+      "rate": 0.0003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        8,
+        256
+      ],
+      "validation": 0.07837907731728355,
+      "seed": 926091212,
+      "rate": 0.0005,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        10,
+        16
+      ],
+      "validation": 0.052699811022489995,
+      "seed": 926091213,
+      "rate": 0.01,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        10,
+        24
+      ],
+      "validation": 0.20727304738266317,
+      "seed": 926091213,
+      "rate": 0.01,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        10,
+        32
+      ],
+      "validation": 0.3991514064799463,
+      "seed": 926091213,
+      "rate": 0.01,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        10,
+        40
+      ],
+      "validation": 0.5586752942035744,
+      "seed": 926091213,
+      "rate": 0.01,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        10,
+        63
+      ],
+      "validation": 0.800791394212722,
+      "seed": 926091213,
+      "rate": 0.01,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        10,
+        64
+      ],
+      "validation": 0.8047085060750555,
+      "seed": 926091213,
+      "rate": 0.01,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        10,
+        256
+      ],
+      "validation": 0.9585296547777951,
+      "seed": 926091213,
+      "rate": 0.01,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        12,
+        16
+      ],
+      "validation": 0.0686134907111633,
+      "seed": 926091211,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        12,
+        24
+      ],
+      "validation": 0.22921434843561217,
+      "seed": 926091211,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        12,
+        32
+      ],
+      "validation": 0.406795238757789,
+      "seed": 926091211,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        12,
+        40
+      ],
+      "validation": 0.5850740492262145,
+      "seed": 926091211,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        12,
+        63
+      ],
+      "validation": 0.8240987036472868,
+      "seed": 926091211,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        12,
+        64
+      ],
+      "validation": 0.8255849804908864,
+      "seed": 926091211,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        12,
+        256
+      ],
+      "validation": 0.9640169600202864,
+      "seed": 926091211,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        16,
+        16
+      ],
+      "validation": 0.04787855501273652,
+      "seed": 926091212,
+      "rate": 0.001,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        16,
+        24
+      ],
+      "validation": 0.22396762265854353,
+      "seed": 926091211,
+      "rate": 0.01,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        16,
+        32
+      ],
+      "validation": 0.430270956741172,
+      "seed": 926091212,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        16,
+        40
+      ],
+      "validation": 0.5941988937303841,
+      "seed": 926091212,
+      "rate": 0.01,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        16,
+        63
+      ],
+      "validation": 0.8211243932767397,
+      "seed": 926091212,
+      "rate": 0.01,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        16,
+        64
+      ],
+      "validation": 0.8262300819054115,
+      "seed": 926091212,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        "softmax",
+        16,
+        256
+      ],
+      "validation": 0.9677284662978315,
+      "seed": 926091212,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "ablated",
+        128,
+        1
+      ],
+      "validation": 0.07963464793227759,
+      "seed": 1331105,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "ablated",
+        128,
+        4
+      ],
+      "validation": 0.07850706241367233,
+      "seed": 1331101,
+      "rate": 0.003,
+      "step": 3000
+    },
+    {
+      "key": [
+        "mamba2",
+        "ablated",
+        128,
+        8
+      ],
+      "validation": 0.07870385821586112,
+      "seed": 1331105,
+      "rate": 0.001,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "ablated",
+        128,
+        16
+      ],
+      "validation": 0.09069457166102901,
+      "seed": 1331103,
+      "rate": 0.001,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "ablated",
+        256,
+        1
+      ],
+      "validation": 0.08090489610174134,
+      "seed": 1331105,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "ablated",
+        256,
+        4
+      ],
+      "validation": 0.07873176922570624,
+      "seed": 1331101,
+      "rate": 0.001,
+      "step": 3000
+    },
+    {
+      "key": [
+        "mamba2",
+        "ablated",
+        256,
+        8
+      ],
+      "validation": 0.07865801599047173,
+      "seed": 1331101,
+      "rate": 0.001,
+      "step": 3000
+    },
+    {
+      "key": [
+        "mamba2",
+        "ablated",
+        256,
+        16
+      ],
+      "validation": 0.07903393770945422,
+      "seed": 1331105,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "ablated",
+        384,
+        1
+      ],
+      "validation": 0.07882616327175618,
+      "seed": 1331101,
+      "rate": 0.001,
+      "step": 3000
+    },
+    {
+      "key": [
+        "mamba2",
+        "ablated",
+        384,
+        4
+      ],
+      "validation": 0.07889230598054575,
+      "seed": 1331101,
+      "rate": 0.001,
+      "step": 3000
+    },
+    {
+      "key": [
+        "mamba2",
+        "ablated",
+        384,
+        8
+      ],
+      "validation": 0.07858924883894369,
+      "seed": 1331101,
+      "rate": 0.001,
+      "step": 3000
+    },
+    {
+      "key": [
+        "mamba2",
+        "ablated",
+        384,
+        16
+      ],
+      "validation": 0.0811097702077741,
+      "seed": 1331102,
+      "rate": 0.001,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "ablated",
+        512,
+        1
+      ],
+      "validation": 0.27245175857283144,
+      "seed": 1331108,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "ablated",
+        512,
+        4
+      ],
+      "validation": 0.07865498708156193,
+      "seed": 1331101,
+      "rate": 0.0003,
+      "step": 3000
+    },
+    {
+      "key": [
+        "mamba2",
+        "ablated",
+        512,
+        8
+      ],
+      "validation": 0.12577341697469924,
+      "seed": 1331108,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "ablated",
+        512,
+        16
+      ],
+      "validation": 0.08819935288683922,
+      "seed": 1331108,
+      "rate": 0.001,
+      "step": 10000
+    },
+    {
+      "key": [
+        "mamba2",
+        "ablated",
+        1024,
+        1
+      ],
+      "validation": 0.3726107388709161,
+      "seed": 1331108,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "ablated",
+        1024,
+        4
+      ],
+      "validation": 0.5035073382933322,
+      "seed": 1331108,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "ablated",
+        1024,
+        8
+      ],
+      "validation": 0.4774308013094095,
+      "seed": 1331108,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "ablated",
+        1024,
+        16
+      ],
+      "validation": 0.12810316513860476,
+      "seed": 1331108,
+      "rate": 0.001,
+      "step": 10000
+    },
+    {
+      "key": [
+        "mamba2",
+        "ablated",
+        2048,
+        1
+      ],
+      "validation": 0.6033013273924198,
+      "seed": 1331102,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "ablated",
+        2048,
+        4
+      ],
+      "validation": 0.5870503084744465,
+      "seed": 1331107,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "ablated",
+        2048,
+        8
+      ],
+      "validation": 0.5714526026513707,
+      "seed": 1331103,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "ablated",
+        2048,
+        16
+      ],
+      "validation": 0.6059014435862683,
+      "seed": 1331103,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "full",
+        128,
+        1
+      ],
+      "validation": 0.1170586748001039,
+      "seed": 1331105,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "full",
+        128,
+        4
+      ],
+      "validation": 0.07821647586910163,
+      "seed": 1331105,
+      "rate": 0.001,
+      "step": 10000
+    },
+    {
+      "key": [
+        "mamba2",
+        "full",
+        128,
+        8
+      ],
+      "validation": 0.07816503455932067,
+      "seed": 1331106,
+      "rate": 0.003,
+      "step": 10000
+    },
+    {
+      "key": [
+        "mamba2",
+        "full",
+        128,
+        16
+      ],
+      "validation": 0.08800131999536509,
+      "seed": 1331108,
+      "rate": 0.0003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "full",
+        256,
+        1
+      ],
+      "validation": 0.07937847517270069,
+      "seed": 1331106,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "full",
+        256,
+        4
+      ],
+      "validation": 0.07841144258401778,
+      "seed": 1331101,
+      "rate": 0.001,
+      "step": 10000
+    },
+    {
+      "key": [
+        "mamba2",
+        "full",
+        256,
+        8
+      ],
+      "validation": 0.07828153369876656,
+      "seed": 1331105,
+      "rate": 0.0003,
+      "step": 10000
+    },
+    {
+      "key": [
+        "mamba2",
+        "full",
+        256,
+        16
+      ],
+      "validation": 0.07827991111331678,
+      "seed": 1331102,
+      "rate": 0.0003,
+      "step": 6000
+    },
+    {
+      "key": [
+        "mamba2",
+        "full",
+        384,
+        1
+      ],
+      "validation": 0.8612014851022662,
+      "seed": 1331106,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "full",
+        384,
+        4
+      ],
+      "validation": 0.4402758831547804,
+      "seed": 1331105,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "full",
+        384,
+        8
+      ],
+      "validation": 0.07839439028093598,
+      "seed": 1331103,
+      "rate": 0.003,
+      "step": 6000
+    },
+    {
+      "key": [
+        "mamba2",
+        "full",
+        384,
+        16
+      ],
+      "validation": 0.09080042857656812,
+      "seed": 1331105,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "full",
+        512,
+        1
+      ],
+      "validation": 0.8800568103273111,
+      "seed": 1331108,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "full",
+        512,
+        4
+      ],
+      "validation": 0.90581187517075,
+      "seed": 1331105,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "full",
+        512,
+        8
+      ],
+      "validation": 0.3022173711970444,
+      "seed": 1331105,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "full",
+        512,
+        16
+      ],
+      "validation": 0.07852648048674116,
+      "seed": 1331103,
+      "rate": 0.003,
+      "step": 6000
+    },
+    {
+      "key": [
+        "mamba2",
+        "full",
+        1024,
+        1
+      ],
+      "validation": 0.9522535354632706,
+      "seed": 1331106,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "full",
+        1024,
+        4
+      ],
+      "validation": 0.9579062039177406,
+      "seed": 1331106,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "full",
+        1024,
+        8
+      ],
+      "validation": 0.9615668882637577,
+      "seed": 1331106,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "full",
+        1024,
+        16
+      ],
+      "validation": 0.9484825914300415,
+      "seed": 1331106,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "full",
+        2048,
+        1
+      ],
+      "validation": 0.9737650523835645,
+      "seed": 1331102,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "full",
+        2048,
+        4
+      ],
+      "validation": 0.9722157596830152,
+      "seed": 1331108,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "full",
+        2048,
+        8
+      ],
+      "validation": 0.9647077107390116,
+      "seed": 1331103,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        "full",
+        2048,
+        16
+      ],
+      "validation": 0.962385674549121,
+      "seed": 1331106,
+      "rate": 0.003,
+      "step": 12000
+    }
+  ],
+  "scaling": [
+    {
+      "key": [
+        "transformer",
+        8,
+        10
+      ],
+      "validation": 0.936127437336619,
+      "seed": 926091213,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        16,
+        8
+      ],
+      "validation": 0.8172093449732474,
+      "seed": 926091212,
+      "rate": 0.01,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        32,
+        10
+      ],
+      "validation": 0.9585296547777951,
+      "seed": 926091213,
+      "rate": 0.01,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        64,
+        12
+      ],
+      "validation": 0.950298008390722,
+      "seed": 926091213,
+      "rate": 0.01,
+      "step": 12000
+    },
+    {
+      "key": [
+        "transformer",
+        128,
+        16
+      ],
+      "validation": 0.9627301804849999,
+      "seed": 926091212,
+      "rate": 0.01,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        8,
+        64
+      ],
+      "validation": 0.850445932761958,
+      "seed": 260906003,
+      "rate": 0.001,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        16,
+        128
+      ],
+      "validation": 0.8163287654804768,
+      "seed": 260906004,
+      "rate": 0.001,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        32,
+        512
+      ],
+      "validation": 0.928893550690826,
+      "seed": 260906004,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        64,
+        2048
+      ],
+      "validation": 0.9341181745871853,
+      "seed": 260906003,
+      "rate": 0.003,
+      "step": 12000
+    },
+    {
+      "key": [
+        "mamba2",
+        128,
+        8192
+      ],
+      "validation": 0.9711699339489542,
+      "seed": 260906001,
+      "rate": 0.003,
+      "step": 10000
+    }
+  ],
+  "frontiers": [
+    {
+      "family": "transformer",
+      "R": 8,
+      "Hd": 10
+    },
+    {
+      "family": "transformer",
+      "R": 16,
+      "Hd": 8
+    },
+    {
+      "family": "transformer",
+      "R": 32,
+      "Hd": 10
+    },
+    {
+      "family": "transformer",
+      "R": 64,
+      "Hd": 12
+    },
+    {
+      "family": "transformer",
+      "R": 128,
+      "Hd": 16
+    },
+    {
+      "family": "mamba2",
+      "R": 8,
+      "Hd": 64
+    },
+    {
+      "family": "mamba2",
+      "R": 16,
+      "Hd": 128
+    },
+    {
+      "family": "mamba2",
+      "R": 32,
+      "Hd": 512
+    },
+    {
+      "family": "mamba2",
+      "R": 64,
+      "Hd": 2048
+    },
+    {
+      "family": "mamba2",
+      "R": 128,
+      "Hd": 8192
+    }
+  ]
+}

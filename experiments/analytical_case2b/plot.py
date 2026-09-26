@@ -9,15 +9,15 @@ import matplotlib
 matplotlib.use("Agg")
 import numpy as np
 
-from tpomdp.plotting import render_case2a
+from belief_routing.plotting import render_case2a
 
 HERE = Path(__file__).resolve().parent
 
 
 def render(data_path: Path, output: Path) -> None:
     data = json.loads(data_path.read_text())
-    if (data["cell_count"], data["total_attempts"]) != (88, 1760):
-        raise ValueError("This figure requires the completed 88-cell experiment")
+    if (data["cell_count"], data["total_attempts"]) != (72, 1440):
+        raise ValueError("This figure requires the completed 72-cell paper grid")
     panels, measured_cells = [], 0
     for index, (name, label, ink) in enumerate((
         ("attention_linear", "No softmax", "black"),
@@ -31,10 +31,9 @@ def render(data_path: Path, output: Path) -> None:
         if values.shape != (len(rows), len(columns)) or not np.isfinite(values).all():
             raise ValueError(f"Missing or malformed measured cells: {name}")
         measured_cells += values.size
-        # Focus only the display; retain every measured row in the source data.
-        if index >= 2:
-            keep = [i for i, hd in enumerate(rows) if hd <= 16]
-            rows, values = [rows[i] for i in keep], values[keep]
+        expected_rows = [2, 4, 8, 16] if index < 2 else [1, 2, 4, 8, 16]
+        if rows != expected_rows:
+            raise ValueError(f"Rows do not match the paper grid: {name}")
         panels.append(dict(
             x=columns, y=rows, values=values,
             x_ticks=[] if index == 0 else columns,
@@ -44,7 +43,13 @@ def render(data_path: Path, output: Path) -> None:
     if measured_cells != data["cell_count"]:
         raise ValueError("Panel sizes do not match the complete measured grid")
     # Case 2.b has no positional K boundary; retain all other design settings.
-    render_case2a(panels, output, titles=("Attention", "SSM"), boundary=None)
+    render_case2a(
+        panels, output,
+        titles=(r"$\mathcal{F}_{\mathrm{att}}^{\mathrm{sm}}(2,d,2,L)$",
+                r"$\mathcal{F}_{\mathrm{SSM}}^{\mathrm{sel}}(2,d,1,d_{\mathrm{conv}})$"),
+        boundary=None,
+        latex_titles=True,
+    )
 
 
 if __name__ == "__main__":

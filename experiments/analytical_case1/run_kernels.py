@@ -11,14 +11,14 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from tpomdp.models.analytical import Attention, SSM, SSMLayerSpec
-from tpomdp.theory import (
+from belief_routing.models.analytical import Attention, SSM, SSMLayerSpec
+from belief_routing.theory import (
     belief_spectrum,
     exponential_kernel,
     optimal_ssm_decays,
     uniform_kernel,
 )
-from tpomdp.worlds import Case1World
+from belief_routing.worlds import Case1World
 
 
 HERE = Path(__file__).resolve().parent
@@ -69,12 +69,12 @@ def build_ssm(seed: int, device: torch.device) -> SSM:
     model_config = KERNEL["ssm"]
     model = SSM(
         input_dim=5,
-        residual_dim=model_config["residual_dim"],
-        state_dim=model_config["state_dim"],
+        residual_dim=model_config["d_model"],
+        state_dim=model_config["d_state"],
         num_heads=model_config["num_heads"],
         layers=(
             SSMLayerSpec(
-                convolution_width=model_config["convolution_width"],
+                convolution_width=model_config["d_conv"],
                 transition="fixed",
                 initial_decay=model_config["initial_decay"],
             ),
@@ -92,8 +92,8 @@ def build_attention(context_length: int, device: torch.device) -> Attention:
     model_config = CONFIG["model"]
     return Attention(
         input_dim=5,
-        residual_dim=model_config["residual_dim"],
-        head_dim=model_config["head_dim"],
+        residual_dim=model_config["d_model"],
+        head_dim=model_config["headdim"],
         num_heads=model_config["num_heads"],
         context_length=context_length,
         layer_types=("linear",),
@@ -121,7 +121,7 @@ def evaluate(model: SSM, world: Case1World) -> float:
     horizon = KERNEL["horizon"]
     episodes = training["evaluation_episodes"]
     batch_size = max(1, training["evaluation_tokens_per_batch"] // horizon)
-    generator = paired_generator(world.sigma_x.device, 20_000 + horizon)
+    generator = paired_generator(world.sigma_x.device, training["evaluation_seeds"][str(horizon)])
     cumulative_regret = 0.0
     completed = 0
     model.eval()
@@ -163,11 +163,9 @@ def train_cell(
         training["minimum_batch_size"],
         min(training["maximum_batch_size"], training["tokens_per_step"] // horizon),
     )
-    generator = paired_generator(device, 10_000 + 10 * horizon + cell.seed)
+    generator = paired_generator(device, training["data_seed_offset"] + 10 * horizon + cell.seed)
     optimizer = torch.optim.Adam(model.parameters(), lr=training["learning_rate"])
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=steps)
-    report_every = max(1, steps // 10)
-    loss_trace: list[dict[str, float | int]] = []
 
     started = time.perf_counter()
     model.train()
@@ -178,20 +176,11 @@ def train_cell(
             raise RuntimeError(f"non-finite loss at step {step}")
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
-        gradient_norm = torch.nn.utils.clip_grad_norm_(
+        torch.nn.utils.clip_grad_norm_(
             model.parameters(), training["gradient_clip"]
         )
         optimizer.step()
         scheduler.step()
-        if step == 1 or step % report_every == 0 or step == steps:
-            loss_trace.append(
-                {
-                    "step": step,
-                    "loss": float(loss.detach()),
-                    "gradient_norm": float(gradient_norm),
-                }
-            )
-
     regret = evaluate(model, world)
     elapsed = time.perf_counter() - started
     result = {
@@ -202,7 +191,6 @@ def train_cell(
             "steps": steps,
             "batch_size": batch_size,
             "learning_rate": training["learning_rate"],
-            "loss_trace": loss_trace,
         },
         "validation": {
             "episodes": training["evaluation_episodes"],
@@ -308,7 +296,7 @@ def collect_probe_bank(
     seed: int,
     device: torch.device,
 ) -> tuple[torch.Tensor, torch.Tensor]:
-    """Evaluate both checkpoints on one fresh bank and form lagwise score features."""
+    """Evaluate both checkpoints on one independent bank and form lagwise score features."""
     world = make_world(torch.device("cpu"))
     generator = paired_generator(torch.device("cpu"), seed)
     feature_count = (maximum_lag + 1) * 4
@@ -340,8 +328,8 @@ def fit_probe(
     features: torch.Tensor,
     targets: torch.Tensor,
     ridge_fraction: float,
-    bootstrap_replicates: int,
-    bootstrap_seed: int,
+    perturbations: int,
+    sign_seed: int,
 ) -> dict[str, torch.Tensor | float]:
     """Fit a kernel-only ridge probe, with no intercept or affine controls."""
 
@@ -362,13 +350,13 @@ def fit_probe(
     total = ((targets - targets.mean(dim=0)) ** 2).sum(dim=0)
     r_squared = 1.0 - residuals.square().sum(dim=0) / total
 
-    bootstraps = torch.empty(
-        bootstrap_replicates, features.shape[1], 2, dtype=torch.float32
+    estimates = torch.empty(
+        perturbations, features.shape[1], 2, dtype=torch.float32
     )
-    generator = torch.Generator().manual_seed(bootstrap_seed)
+    generator = torch.Generator().manual_seed(sign_seed)
     chunk_size = 10
-    for start in range(0, bootstrap_replicates, chunk_size):
-        count = min(chunk_size, bootstrap_replicates - start)
+    for start in range(0, perturbations, chunk_size):
+        count = min(chunk_size, perturbations - start)
         signs = 2 * torch.randint(
             0,
             2,
@@ -383,19 +371,19 @@ def fit_probe(
         standardized_changes = torch.cholesky_solve(scores, factor).reshape(
             features.shape[1], 2, count
         )
-        bootstraps[start : start + count] = (
+        estimates[start : start + count] = (
             coefficients[:, :, None]
             + standardized_changes / feature_scale[:, None, None]
         ).permute(2, 0, 1).float()
         print(
-            f"probe bootstrap: {start + count}/{bootstrap_replicates}",
+            f"probe perturbations: {start + count}/{perturbations}",
             flush=True,
         )
 
     return {
         "coefficients": coefficients,
-        "low": torch.quantile(bootstraps, 0.025, dim=0).double(),
-        "high": torch.quantile(bootstraps, 0.975, dim=0).double(),
+        "low": torch.quantile(estimates, 0.025, dim=0).double(),
+        "high": torch.quantile(estimates, 0.975, dim=0).double(),
         "r_squared": r_squared,
         "ridge": ridge,
     }
@@ -413,14 +401,12 @@ def probe_r_squared(
 
 
 def probe(attention_output: Path, output_dir: Path, device: torch.device) -> None:
-    """Estimate finite-sample behavioral kernels from fresh held-out episodes."""
-    if KERNEL["probe"]["regression"] != "kernel_only":
-        raise ValueError("the released probe supports only kernel_only regression")
+    """Estimate finite-sample behavioral kernels from held-out episodes."""
     check_output_config(output_dir)
     data_path = output_dir / "kernel_data.npz"
     summary_path = output_dir / "kernel_summary.json"
     if not data_path.exists() or not summary_path.exists():
-        raise FileNotFoundError("run 'summarize' before 'probe'")
+        raise FileNotFoundError("run 'select' before 'probe'")
     with np.load(data_path) as archive:
         stored = {
             name: archive[name]
@@ -448,8 +434,8 @@ def probe(attention_output: Path, output_dir: Path, device: torch.device) -> Non
         features,
         targets,
         probe_config["ridge_fraction"],
-        probe_config["bootstrap_replicates"],
-        probe_config["seed"] + 1,
+        probe_config["perturbations"],
+        probe_config["perturbation_seed"],
     )
     validation_features, validation_targets = collect_probe_bank(
         attention,
@@ -458,7 +444,7 @@ def probe(attention_output: Path, output_dir: Path, device: torch.device) -> Non
         probe_config["validation_episodes"],
         probe_config["batch_size"],
         maximum_lag,
-        probe_config["seed"] + 2,
+        probe_config["validation_seed"],
         device,
     )
     validation_r_squared = probe_r_squared(
@@ -478,11 +464,7 @@ def probe(attention_output: Path, output_dir: Path, device: torch.device) -> Non
         attention_probe_high=high[1:, :, :, 0].numpy(),
         ssm_probe_low=low[1:, :, :, 1].numpy(),
         ssm_probe_high=high[1:, :, :, 1].numpy(),
-        attention_probe_u0=coefficients[0, :, :, 0].numpy(),
-        ssm_probe_u0=coefficients[0, :, :, 1].numpy(),
-        probe_r_squared=fitted["r_squared"].numpy(),
         probe_validation_r_squared=validation_r_squared.numpy(),
-        probe_ridge=np.array(fitted["ridge"]),
     )
     np.savez_compressed(data_path, **stored)
 
@@ -503,49 +485,37 @@ def probe(attention_output: Path, output_dir: Path, device: torch.device) -> Non
         off_diagonal_energy_fraction(probe_positive[index])
         for index in range(2)
     ]
-    r_squared = fitted["r_squared"]
     summary = json.loads(summary_path.read_text())
-    summary["attention"] = {
-        key: summary["attention"][key]
-        for key in ("seed", "context_length", "cumulative_regret", "seed_regrets")
-    }
-    summary["ssm"] = {
-        key: summary["ssm"][key]
-        for key in ("seed", "cumulative_regret", "seed_regrets", "optimal_decays")
-    }
     summary["behavioral_probe"] = {
         "description": "held-out kernel-only ridge projection, without intercept or affine terms",
-        "regression": probe_config["regression"],
+        "regression": "kernel_only",
         "episodes": probe_config["episodes"],
         "validation_episodes": probe_config["validation_episodes"],
         "sequence_length": maximum_lag + 1,
         "seed": probe_config["seed"],
         "ridge_fraction": probe_config["ridge_fraction"],
         "ridge_strength": fitted["ridge"],
-        "bootstrap_replicates": probe_config["bootstrap_replicates"],
+        "perturbations": probe_config["perturbations"],
         "attention": {
             "checkpoint_seed": attention_seed,
             "context_length": context_length,
-            "r_squared": float(r_squared[0]),
             "validation_r_squared": float(validation_r_squared[0]),
             "relative_error_to_theory": relative_errors[0],
             "off_diagonal_energy_fraction": off_diagonal_energy[0],
         },
         "ssm": {
             "checkpoint_seed": ssm_seed,
-            "r_squared": float(r_squared[1]),
             "validation_r_squared": float(validation_r_squared[1]),
             "relative_error_to_theory": relative_errors[1],
             "off_diagonal_energy_fraction": off_diagonal_energy[1],
         },
     }
     summary_path.write_text(json.dumps(summary, indent=2) + "\n")
-    (output_dir / "config.json").write_text(json.dumps(RUN_CONFIG, indent=2) + "\n")
     print(f"updated {data_path}")
     print(f"updated {summary_path}")
 
 
-def summarize(attention_output: Path, output_dir: Path) -> None:
+def select(attention_output: Path, output_dir: Path) -> None:
     check_output_config(output_dir)
     device = torch.device("cpu")
     attention_records = attention_runs(attention_output)
@@ -608,6 +578,23 @@ def summarize(attention_output: Path, output_dir: Path) -> None:
     print(f"wrote {summary_path}")
 
 
+def summarize(data_path: Path) -> dict:
+    """Report the coefficient errors and held-out fidelity used in the paper."""
+    result = {}
+    with np.load(data_path) as data:
+        for index, family in enumerate(("attention", "ssm")):
+            fitted = data[f"{family}_probe_kernel"]
+            target = data[f"{family}_target"]
+            off_diagonal = fitted.copy()
+            off_diagonal[:, 0, 0] = off_diagonal[:, 1, 1] = 0
+            result[family] = {
+                "relative_frobenius_error_percent": float(100 * np.linalg.norm(fitted - target) / np.linalg.norm(target)),
+                "off_diagonal_energy_percent": float(100 * np.square(off_diagonal).sum() / np.square(fitted).sum()),
+                "held_out_r2": float(data["probe_validation_r_squared"][index]),
+            }
+    return result
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -621,13 +608,13 @@ def main() -> None:
     train.add_argument("--overwrite", action="store_true")
 
     combine = commands.add_parser(
-        "summarize", help="select seeds and prepare theoretical kernels"
+        "select", help="select seeds and prepare theoretical kernels"
     )
     combine.add_argument("--attention-output", type=Path, default=DEFAULT_ATTENTION_OUTPUT)
     combine.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
 
     behavioral = commands.add_parser(
-        "probe", help="estimate behavioral kernels on fresh held-out episodes"
+        "probe", help="estimate behavioral kernels on held-out episodes"
     )
     behavioral.add_argument(
         "--attention-output", type=Path, default=DEFAULT_ATTENTION_OUTPUT
@@ -636,6 +623,8 @@ def main() -> None:
     behavioral.add_argument(
         "--device", default="cuda" if torch.cuda.is_available() else "cpu"
     )
+    summary = commands.add_parser("summarize", help="print the paper kernel statistics")
+    summary.add_argument("--data", type=Path, default=HERE / "data" / "kernel_data.npz")
     args = parser.parse_args()
 
     if args.command == "list":
@@ -649,8 +638,10 @@ def main() -> None:
             if not 0 <= index < len(all_cells):
                 parser.error(f"cell must be between 0 and {len(all_cells) - 1}")
             train_cell(all_cells[index], device, args.output, args.steps, args.overwrite)
+    elif args.command == "select":
+        select(args.attention_output, args.output)
     elif args.command == "summarize":
-        summarize(args.attention_output, args.output)
+        print(json.dumps(summarize(args.data), indent=2))
     else:
         probe(args.attention_output, args.output, torch.device(args.device))
 

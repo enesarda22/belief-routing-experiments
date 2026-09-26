@@ -41,18 +41,16 @@
     "seed": 20260904,
     "ridge_fraction": 0.01,
     "ridge_strength": 81.92,
-    "bootstrap_replicates": 100,
+    "perturbations": 100,
     "attention": {
       "checkpoint_seed": 1,
       "context_length": 204,
-      "r_squared": 0.999622839613745,
       "validation_r_squared": 0.9992053276292052,
       "relative_error_to_theory": 0.13491020510359536,
       "off_diagonal_energy_fraction": 0.009066274989217107
     },
     "ssm": {
       "checkpoint_seed": 2,
-      "r_squared": 0.9997123506165391,
       "validation_r_squared": 0.9992304309972427,
       "relative_error_to_theory": 0.15602517727681242,
       "off_diagonal_energy_fraction": 0.012157084166549184

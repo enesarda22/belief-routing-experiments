@@ -5,16 +5,16 @@ import unittest
 
 import torch
 
-from tpomdp.models.analytical import AttentionLayer, SSMLayer, SSMLayerSpec
-from tpomdp.models.practical import Mamba2Block
-from tpomdp.theory import (
+from belief_routing.models.analytical import AttentionLayer, SSMLayer, SSMLayerSpec
+from belief_routing.models.practical import Mamba2Block
+from belief_routing.theory import (
     belief_spectrum,
     exponential_kernel,
     optimal_attention_window,
     optimal_ssm_decays,
     uniform_kernel,
 )
-from tpomdp.worlds import Case1World, cumulative_regret
+from belief_routing.worlds import Case1World, cumulative_regret
 
 
 def explicit_attention(layer: AttentionLayer, residual: torch.Tensor) -> torch.Tensor:

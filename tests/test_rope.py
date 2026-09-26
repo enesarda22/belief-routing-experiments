@@ -4,24 +4,26 @@ import unittest
 
 import torch
 
-from tpomdp.models.practical import TransformerBlockModel, TransformerLinearBlockModel
-from tpomdp.models.practical.rope import apply_rotary_qk, replace_attention
+from belief_routing.models.practical import TransformerBlockModel, TransformerLinearBlockModel
+from belief_routing.models.practical.rope import apply_rotary_qk
 
 
 class RotaryAttentionTests(unittest.TestCase):
-    def test_replacement_preserves_parameters_and_rng(self):
+    def test_rotary_settings_do_not_change_parameter_initialization(self):
         for cls in (TransformerBlockModel, TransformerLinearBlockModel):
             torch.manual_seed(17)
             model = cls(d_model=10, n_heads=2, L=7, d_hidden=40,
                         n_layers=2, d_in=3, d_out=1)
-            common = {name: value for name, value in model.named_parameters()
-                      if not name.endswith('.attn.p')}
+            common = {name: value.detach().clone() for name, value in model.named_parameters()}
             rng = torch.get_rng_state().clone()
-            replace_attention(model, theta=100000, position_scale=64)
+            torch.manual_seed(17)
+            model = cls(d_model=10, n_heads=2, L=7, d_hidden=40,
+                        n_layers=2, d_in=3, d_out=1, rope_theta=100000,
+                        rope_position_scale=64)
             self.assertTrue(torch.equal(rng, torch.get_rng_state()))
             self.assertEqual(common.keys(), dict(model.named_parameters()).keys())
             for name, value in model.named_parameters():
-                self.assertIs(value, common[name])
+                self.assertTrue(torch.equal(value, common[name]))
 
     def test_odd_tail_and_single_coordinate_identity(self):
         q, k = torch.randn(2, 2, 7, 5), torch.randn(2, 2, 7, 5)
@@ -41,13 +43,13 @@ class RotaryAttentionTests(unittest.TestCase):
         torch.testing.assert_close(q0 @ k0.transpose(-1, -2),
                                    q1 @ k1.transpose(-1, -2))
 
-    def test_native_window_matches_explicit_attention(self):
+    def test_window_matches_explicit_attention(self):
         for cls in (TransformerBlockModel, TransformerLinearBlockModel):
             for width in (2, 8, 10):
                 torch.manual_seed(19)
                 model = cls(d_model=width, n_heads=2, L=3, d_hidden=4 * width,
-                            n_layers=1, d_in=3, d_out=1).double()
-                replace_attention(model, theta=100000, position_scale=64)
+                            n_layers=1, d_in=3, d_out=1, rope_theta=100000,
+                            rope_position_scale=64).double()
                 attn = model.blocks[0].attn
                 x = torch.randn(2, 7, width, dtype=torch.float64, requires_grad=True)
                 batch, length, _ = x.shape

@@ -5,19 +5,18 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import statistics
 import time
 from pathlib import Path
 
 import torch
 
-from tpomdp.models.analytical import Attention, SSM, SSMLayerSpec
-from tpomdp.worlds import Case2bWorld
+from belief_routing.models.analytical import Attention, SSM, SSMLayerSpec
+from belief_routing.worlds import Case2bWorld
 
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_OUTPUT = HERE.parents[1] / "outputs" / "analytical_case2b"
-CONFIG: dict = {}
+CONFIG = json.loads((HERE / "config.json").read_text())
 
 
 def resources() -> list[dict]:
@@ -56,7 +55,7 @@ def build_model(cell: dict, device: str) -> torch.nn.Module:
     common = dict(
         input_dim=2 * CONFIG["world"]["dimension"] + 1
         + 2 * len(CONFIG["world"]["codebook"][0]),
-        residual_dim=CONFIG["residual_dim"], num_heads=heads,
+        residual_dim=CONFIG["d_model"], num_heads=heads,
     )
     if cell["model"] == "attention":
         model = Attention(
@@ -132,11 +131,11 @@ def save_json(path: Path, value: dict) -> None:
     path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
 
 
-def train(index: int, device: str, output: Path, steps: int | None = None) -> dict:
+def train(index: int, device: str, output: Path) -> dict:
     cell = cells()[index]
     run_dir = output / f"run_{index:04d}"
     if (run_dir / "result.json").exists():
-        raise FileExistsError(f"Already finished: {run_dir}; use a fresh output directory")
+        raise FileExistsError(f"Already finished: {run_dir}; use a different output directory")
     run_dir.mkdir(parents=True, exist_ok=True)
     model, world = build_model(cell, device), make_world(device)
     bank = validation_bank(world, device)
@@ -144,10 +143,10 @@ def train(index: int, device: str, output: Path, steps: int | None = None) -> di
     generator = torch.Generator(device=device).manual_seed(
         cfg["data_seed_offset"] + cell["seed"]
     )
-    total_steps = steps if steps is not None else cfg["steps"]
+    total_steps = cfg["steps"]
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=cell["learning_rate"],
-        betas=tuple(cfg.get("betas", (0.9, 0.999))), eps=cfg.get("eps", 1e-8),
+        betas=tuple(cfg["betas"]), eps=cfg["eps"],
         weight_decay=cfg["weight_decay"], foreach=False, fused=False,
     )
     checkpoints = sorted(set(
@@ -199,7 +198,7 @@ def train(index: int, device: str, output: Path, steps: int | None = None) -> di
     return result
 
 
-def summarize(output: Path) -> dict:
+def collect(output: Path) -> dict:
     runs = [json.loads(path.read_text()) for path in sorted(output.glob("run_*/result.json"))]
     expected = cells()
     seen = [run["index"] for run in runs]
@@ -210,7 +209,7 @@ def summarize(output: Path) -> dict:
         if not 0 <= index < len(expected) or run["cell"] != expected[index] or run["config"] != CONFIG:
             raise ValueError("Result does not match this configuration")
         if run["steps_requested"] != CONFIG["training"]["steps"]:
-            raise ValueError("Smoke results cannot be mixed with full runs")
+            raise ValueError("Results must use the configured training duration")
     resource_results = []
     scheduled = len(CONFIG["seeds"]) * len(CONFIG["learning_rates"])
     for i, resource in enumerate(resources()):
@@ -223,7 +222,6 @@ def summarize(output: Path) -> dict:
             pair[0]["cell"]["learning_rate"], pair[0]["index"],
         )) if candidates else None
         best_scores = [run["best"]["score"] for run in complete]
-        terminal_scores = [run["terminal"]["score"] for run in complete]
         resource_results.append(dict(
             resource, resource_index=i, scheduled=scheduled, results=len(group), complete=len(complete),
             winner=None if winner is None else dict(
@@ -231,10 +229,6 @@ def summarize(output: Path) -> dict:
                 learning_rate=winner[0]["cell"]["learning_rate"], **winner[1],
             ),
             solve_fraction=sum(score >= 0.8 for score in best_scores) / scheduled,
-            terminal_solve_fraction=sum(score >= 0.8 for score in terminal_scores) / scheduled,
-            median_complete_best=statistics.median(best_scores) if best_scores else None,
-            median_complete_terminal=statistics.median(terminal_scores) if terminal_scores else None,
-            best_terminal=max(terminal_scores) if terminal_scores else None,
             run_level=[dict(
                 index=run["index"], seed=run["cell"]["seed"], learning_rate=run["cell"]["learning_rate"],
                 status=run["status"], eligible=run["status"] == "complete",
@@ -276,15 +270,39 @@ def plot_data(resource_results: list[dict]) -> dict:
                 panels=panels)
 
 
+def summarize(path: Path) -> dict:
+    data = json.loads(path.read_text())
+    panels = data["panels"]
+    softmax = panels["attention_softmax"]
+    selected = [softmax["max_score"][i][j]
+                for i, width in enumerate(softmax["rows"]) if width >= 4
+                for j, length in enumerate(softmax["columns"]) if length >= 16]
+    selective = panels["ssm_selective"]
+    i, j = selective["rows"].index(16), selective["columns"].index(8)
+    maximum = lambda name: max(v for row in panels[name]["max_score"] for v in row if v is not None)
+    codebook = torch.tensor(CONFIG["world"]["codebook"], dtype=torch.float64)
+    inner_products = codebook @ codebook.T
+    inner_products.fill_diagonal_(0)
+    return {
+        "codebook_maximum_absolute_pairwise_inner_product": float(inner_products.abs().max()),
+        "softmax_Hd_at_least_4_L_at_least_16": [min(selected), max(selected)],
+        "linear_attention_maximum": maximum("attention_linear"),
+        "fixed_ssm_maximum": maximum("ssm_fixed"),
+        "selective_ssm_Hd16_convolution8": selective["max_score"][i][j],
+        "selective_ssm_Hd16_convolution8_solved": round(selective["solve_fraction"][i][j] * data["attempts_per_cell"]),
+        "attempts_per_cell": data["attempts_per_cell"],
+    }
+
+
 def main() -> None:
-    global CONFIG
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("list", "train", "summarize"))
     parser.add_argument("--index", type=int)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--input", type=Path, default=HERE / "data" / "plot_data.json",
+                        help="plot data, or a directory of completed results")
     args = parser.parse_args()
-    CONFIG = json.loads((HERE / "config.json").read_text())
     torch.set_num_threads(1)
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
@@ -293,8 +311,12 @@ def main() -> None:
     if args.command == "list":
         print(json.dumps([dict(index=i, **cell) for i, cell in enumerate(cells())], indent=2))
     elif args.command == "summarize":
-        summary = summarize(args.output)
-        print(f"Summarized {summary['received']}/{summary['expected']} runs in {args.output}")
+        if args.input.is_dir():
+            collected = collect(args.input)
+            if collected["missing"]:
+                raise RuntimeError(f"missing {len(collected['missing'])} runs")
+            args.input = args.input / "plot_data.json"
+        print(json.dumps(summarize(args.input), indent=2))
     else:
         if args.index is None or not 0 <= args.index < len(cells()):
             parser.error("train requires a valid --index from list")
