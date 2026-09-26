@@ -39,7 +39,8 @@ Shared code is in `src/belief_routing/`.
 | D.3.2 / Fig. 13 | `python experiments/analytical_case2a/plot.py` |
 | D.3.3 / Fig. 14 | `python experiments/analytical_case2b/plot.py` |
 
-Each plotting script accepts `--data PATH` and `--output PATH`.
+Plotting scripts use the included results and save to `figures/`; `--data PATH` and
+`--output PATH` override either.
 
 ## Reported numbers
 
@@ -51,7 +52,7 @@ gives the memory comparison.
 ## Training
 
 Each experiment's `run.py` (and `run_kernels.py` in Analytical Case 1) lists its
-steps and options under `--help`. New results go to `outputs/`; pass them to
+commands and options under `--help`. New results go to `outputs/`; pass them to
 `summarize` with `--input`.
 
 - Practical Case 1: `train` fits the models, `probe` estimates each model's
@@ -63,7 +64,7 @@ steps and options under `--help`. New results go to `outputs/`; pass them to
   aggregation kernel. Each runner ends with `summarize`.
 - Cases 2.a and 2.b, practical and analytical: `list` prints the numbered training
   runs, `train --index N` fits one, and `summarize` reports the results. The
-  practical cases add two steps before `summarize`: `select` picks each configuration's best seed and
+  practical cases add two commands before `summarize`: `select` picks each configuration's best seed and
   learning rate by validation score, and `test` scores the selected models on
   independent episodes. For example, Practical Case 2.a:
 
