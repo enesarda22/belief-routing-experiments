@@ -13,7 +13,7 @@ import torch
 
 SPEC = importlib.util.spec_from_file_location(
     "content_routing_run", Path(__file__).resolve().parents[1]
-    / "experiments/content_routing/beta_bernoulli/run.py")
+    / "experiments/practical_case2b/beta_bernoulli/run.py")
 run = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(run)
 

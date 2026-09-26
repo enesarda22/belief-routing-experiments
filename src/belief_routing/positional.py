@@ -426,7 +426,7 @@ class PositionalExperiment:
         parser = argparse.ArgumentParser(description=__doc__)
         commands = parser.add_subparsers(dest="command", required=True)
         commands.add_parser("list")
-        default = self.directory.parents[2] / "outputs/positional_routing" / self.directory.name
+        default = self.directory.parents[2] / "outputs/practical_case2a" / self.directory.name
         for name in ("train", "select", "test"):
             command = commands.add_parser(name)
             command.add_argument("--output", type=Path, default=default)

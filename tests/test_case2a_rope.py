@@ -10,7 +10,7 @@ import unittest
 import numpy as np
 import torch
 
-DIRECTORY = Path(__file__).resolve().parents[1] / "experiments/positional_routing/beta_bernoulli"
+DIRECTORY = Path(__file__).resolve().parents[1] / "experiments/practical_case2a/beta_bernoulli"
 sys.path.insert(0, str(DIRECTORY))
 spec = importlib.util.spec_from_file_location("case2a_rope_run", DIRECTORY / "run.py")
 run = importlib.util.module_from_spec(spec)

@@ -726,7 +726,7 @@ def main():
     parser.add_argument("action", choices=("grid", "train", "select", "test", "summarize"))
     parser.add_argument("--study", choices=STUDIES, default="transformer_mechanisms")
     parser.add_argument("--index", type=int, default=0)
-    parser.add_argument("--output", type=pathlib.Path, default=REPO / "outputs/content_routing/beta_bernoulli")
+    parser.add_argument("--output", type=pathlib.Path, default=REPO / "outputs/practical_case2b/beta_bernoulli")
     parser.add_argument("--input", type=pathlib.Path, default=HERE / "data")
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()

@@ -13,7 +13,7 @@ import torch
 
 from belief_routing.positional import restore_rng, rng_state
 
-HERE = Path(__file__).resolve().parents[1] / "experiments/positional_routing/logistic"
+HERE = Path(__file__).resolve().parents[1] / "experiments/practical_case2a/logistic"
 sys.path.insert(0, str(HERE))
 cached = {name: sys.modules.pop(name, None) for name in ("task", "initialization")}
 spec = importlib.util.spec_from_file_location("positional_logistic_run", HERE / "run.py")

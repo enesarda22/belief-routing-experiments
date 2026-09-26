@@ -413,7 +413,7 @@ def main():
     parser.add_argument("action", choices=("grid", "train", "select", "test", "summarize"))
     parser.add_argument("--study", choices=("mechanisms", "scaling"), default="mechanisms")
     parser.add_argument("--index", type=int, default=0)
-    parser.add_argument("--output", type=Path, default=ROOT / "outputs/content_routing/logistic")
+    parser.add_argument("--output", type=Path, default=ROOT / "outputs/practical_case2b/logistic")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--input", type=Path, default=HERE / "data", help="Bundled or reproduced data for summarize")
     args = parser.parse_args()

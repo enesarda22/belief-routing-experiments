@@ -14,7 +14,7 @@ import numpy as np
 import torch
 
 
-HERE = Path(__file__).resolve().parents[1] / "experiments/content_routing/logistic"
+HERE = Path(__file__).resolve().parents[1] / "experiments/practical_case2b/logistic"
 previous = {name: sys.modules.pop(name, None) for name in ("task", "models", "curriculum")}
 sys.path.insert(0, str(HERE))
 spec = importlib.util.spec_from_file_location("logistic_content_run", HERE / "run.py")
