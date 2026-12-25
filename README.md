@@ -1,7 +1,12 @@
 # A Comparative Analysis of Attention versus State-Space Models for In-Context Learning
 
+[Enes Arda](https://enesarda.com/), Semih Cayci, and Atilla Eryilmaz<br>
+**ICLR 2027**
+
+[Paper](https://arxiv.org/abs/2609.32341) · [OpenReview](https://openreview.net/forum?id=BXWfMwBFFz)
+
 Code, configurations, and results for the paper's experiments. Figures and
-reported numbers are reproduced from the included results without a GPU.
+reported numbers can be reproduced from the included results without a GPU.
 
 ## Setup
 
@@ -85,3 +90,15 @@ commands and options under `--help`. New results go to `outputs/`; pass them to
 
 `python -m unittest discover -s tests` checks the models, tasks, Bayes
 predictors, and initializations without running experiment grids.
+
+## Citation
+
+```bibtex
+@inproceedings{arda2027comparative,
+  title     = {A Comparative Analysis of Attention versus State-Space Models for In-Context Learning},
+  author    = {Arda, Enes and Cayci, Semih and Eryilmaz, Atilla},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=BXWfMwBFFz}
+}
+```

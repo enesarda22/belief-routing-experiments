@@ -1,7 +1,7 @@
 [project]
 name = "belief-routing-experiments"
 version = "0.1.0"
-description = "Anonymous reproduction code for the paper experiments"
+description = "Reproduction code for A Comparative Analysis of Attention versus State-Space Models for In-Context Learning"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
